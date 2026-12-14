@@ -50,7 +50,7 @@ The following documents the open-source licenses used in different parts of Bass
 - [Boringdroid License](https://github.com/boringdroid/boringdroid/blob/master/LICENSE)
 - [Waydroid License](https://github.com/waydroid/docs/blob/master/licensing/licensing.md)
 
-For Bass OS/Bliss OS source, we do catalog all the repos used and their licenses. You can view that here.
+For Bass OS/Bliss OS images, we catalog third-party licenses from the same `NOTICE.xml.gz` data as **Settings → About → Legal information → Third-party licenses**, published per product/build date. See [Third-party / OSS license catalogs](oss-third-party-licenses.md).
 
 ## Device licenses, VMs, and updates
 
@@ -147,7 +147,7 @@ If your product requires Google Apps, ARM/ARM64 Native-Bridge, or Widevine, due 
 
 **A:** This all depends on where the changes in the source were made, as many repos in the project retain a different OSS Licenses, there are different requirements per repo. If you are unsure if your company needs to release the source for any of the changes made, please feel free to contact us.
 
-Another thing to pay attention to is if the tools being used require the end product or alterations to be released. Some Apache 2.0 licensed projects allow for that requirement to be made. Some versions of Android-Generic Project also have similar licensing requirements. We have put together a toolkit to help identify these types of licenses within the source. You can find that here.
+Another thing to pay attention to is if the tools being used require the end product or alterations to be released. Some Apache 2.0 licensed projects allow for that requirement to be made. Some versions of Android-Generic Project also have similar licensing requirements. The Bass / ax86-lite toolkit script `vendor/ax86-lite/tools/generate-oss-license-docs.sh` builds a markdown catalog from on-device NOTICE data and flags share-alike / source-release pressure; see [Third-party / OSS license catalogs](oss-third-party-licenses.md).
 
 **Q: Do Bass builds work with the Bliss installers for Windows/Linux?**
 
