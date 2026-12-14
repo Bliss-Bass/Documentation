@@ -1,23 +1,23 @@
-# Building Bass: Lineout
+# Building Bass
 
-This page is the **Bass: Lineout** build guide (`vendor/ax86-lite`, `tools/build.sh`). Lineout is built on three LineageOS generations. Most steps are the same for all of them; where they differ, each generation has its own instructions, newest first.
+This page covers two audiences:
+
+| Audience | What you build | How |
+|----------|----------------|-----|
+| **Public / community** | **Bass-Core** (x86 Lineage tree from [los-tv-x86](https://github.com/los-tv-x86)) | Manual `repo init -u .../lineage_bass_android.git`, `repo sync`, then `lunch` + `m` / `make` (no `unfold_*`) |
+| **Internal / licensed** | **Bass: Lineout** product images (`vendor/ax86-lite`, addons, profiles) | Private `unfold_lineage.sh` / `tools/build.sh` toolkit (not published) |
+
+Most people reading this want **Bass-Core**. That tree has **no** unfold scripts; you init Lineage yourself from `lineage_bass_android`. See [Bass-Core (public)](#bass-core-public). Lineout toolkit steps are under [Internal: Bass Lineout toolkit](#internal-bass-lineout-toolkit) only for builders who already have vendor access.
 
 | | Android 17 | Android 16 | Android 14 |
 |---|---|---|---|
 | LineageOS | 24.0 | 23.2 | 21.0 |
-| Vendor branch | `ax86-lite-los-24.0` | `ax86-lite-los-23.2` | `ax86-lite-los-21.0` |
-| Source manifest | `los-tv-x86/lineage_bass_android`, `lineage-24.0` | `los-tv-x86/lineage_bass_android`, `lineage-23.2` | `Bliss-Bass/lineage_bass_android`, `lineage-21.0` |
-| Pinned snapshot | `manifests/bass-lineage-24.0-static.xml` | `manifests/bass-lineage-23.2-static.xml` | `manifests/bass-lineage-21.0-static.xml` |
+| Public manifest | [los-tv-x86/lineage_bass_android](https://github.com/los-tv-x86/lineage_bass_android), `lineage-24.0` | same org, `lineage-23.2` | Bliss-Bass `lineage_bass_android`, `lineage-21.0` (legacy) |
 | Lunch target | `lineage_x86_64_tablet-cp2a-userdebug` | `lineage_x86_64_tablet-bp4a-userdebug` | `lineage_x86_64_tablet-ap2a-userdebug` (TV: `lineage_x86_64_tv-ap2a-userdebug`) |
-| Patch sets | `patches/api-37` | `patches/api-36` | `patches/api-34` |
-| Profiles | `bass-lineage-24.0-base`, `-validate`, `-core`, `-pro`, `-desktop` | `bass-lineage-23.2-core`, `-pro` | `bass-lineage-21.0` (no `--profile` option) |
-| Default OTA channel | `lineout-24.0` | `lineout-23.2` | `lineout-21.0` |
 
-Classic **Bass OS (Android 12L)** instructions are retained in full under [Legacy Bass OS (classic, Android 12L)](#legacy-bass-os-classic-android-12l). Do not mix the two flows.
+Classic **Bass OS (Android 12L)** is under [Legacy Bass OS (classic, Android 12L)](#legacy-bass-os-classic-android-12l). Do not mix that flow with Bass-Core / Lineout.
 
-The build tooling has grown through several generations, each a rewrite of the last: [vendor_ag](https://github.com/android-generic/vendor_ag) and [ag-project-manager](https://github.com/android-generic/ag-project-manager) (Android-Generic), then the Bass toolkit (classic Bass OS), then ax86-lite (Lineout), first on Android 14 and reworked for Android 16 and 17. That is why the Android 14 steps below look different.
-
-Licensed private addons and white-label assets are supplied separately to licensed builders. Public docs do not cover bypassing licensing.
+Licensed private addons and white-label assets are supplied separately to licensed builders. Public docs do not cover bypassing licensing or redistributing the private toolkit.
 
 ---
 
@@ -37,7 +37,7 @@ First sync and full image can take many hours depending on network and hardware.
 
 ## Host dependencies
 
-Install these **before** `repo sync` / `./build/unfold_lineage.sh` / `./build.sh`. Prefer `apt` packages on Ubuntu; use the optional blocks only when you need that feature.
+Install these **before** `repo sync`. Prefer `apt` on Ubuntu. Sections marked **(Lineout / internal)** are only needed if you have the private toolkit.
 
 ### 1. Base build packages (AOSP / Lineage + ISO tools)
 
@@ -70,9 +70,9 @@ Notes:
 - `rustc` / `bindgen` are used by parts of the Android / Mesa stack. Prefer distro packages; a separate `rustup` toolchain is not required for a normal Lineout image.
 - `openjdk-17-jdk` covers host Java needs (signing helpers, some app tooling). Newer JDKs may work; 17 is the safe default.
 
-### 2. Lineout host packages (`ax86_setup.sh`)
+### 2. Lineout host packages (`ax86_setup.sh`) (Lineout / internal)
 
-`vendor/ax86-lite/build/ax86_setup.sh` hard-checks these (kernel `.deb` packaging and related host work):
+Only if you use `vendor/ax86-lite`. `build/ax86_setup.sh` hard-checks these (kernel `.deb` packaging and related host work):
 
 ```bash
 sudo apt-get install -y \
@@ -90,9 +90,9 @@ sudo pip3 install --user jinja2 ply pyyaml pyelftools
 
 If your distro already ships usable `python3-jinja2` / `python3-yaml` / `python3-ply` / `python3-pyelftools`, prefer `apt` over `pip3`.
 
-### 4. Aaropa installer (Podman) - needed for `--aaropa-local`
+### 4. Aaropa installer (Podman) (Lineout / internal)
 
-Lineout ISOs use the **Aaropa** installer. Building `install.sfs` on the host uses **rootless Podman** (preferred) via `bootable/aaropa/build/aaropa-prebuilt.sh`.
+Lineout product ISOs use the **Aaropa** installer. Building `install.sfs` on the host uses **rootless Podman** (preferred) via `bootable/aaropa/build/aaropa-prebuilt.sh`. Not required for a plain Bass-Core `m iso_img` unless your device makefile expects a local Aaropa tree.
 
 ```bash
 sudo apt-get install -y \
@@ -143,9 +143,9 @@ source ~/.bashrc
 git lfs install
 ```
 
-`unfold_lineage.sh` runs `repo init ... --git-lfs`.
+Bass-Core `repo init` should also use `--git-lfs` (Chromium WebView and other LFS projects).
 
-### 6. Optional: GameNative (`--gamenative`)
+### 6. Optional: GameNative (`--gamenative`) (Lineout / internal)
 
 Default path downloads a CI-signed APK with the **GitHub CLI** (no local Vulkan compile):
 
@@ -185,22 +185,124 @@ Never ship images built with `--gamenative-dev-key` / debug-signed GameNative. D
 
 | When | What checks it |
 |------|----------------|
-| Every `source build/envsetup.sh` / Lineout setup | `build/ax86_setup.sh` -> `check_host_dependencies` |
-| GameNative guest Vulkan (optional) | `check_guest_graphics_dependencies` (warn only) |
-| `--aaropa-local` | `aaropa-prebuilt.sh --check-deps` then Podman build |
-| `--gamenative` default | `gh` + network to GitHub releases |
+| Bass-Core public build | Host packages in sections 1, 3, 5; then `lunch` / `m` |
+| Every Lineout `source build/envsetup.sh` | `build/ax86_setup.sh` -> `check_host_dependencies` (internal) |
+| GameNative guest Vulkan (optional) | `check_guest_graphics_dependencies` (warn only; internal) |
+| `--aaropa-local` | `aaropa-prebuilt.sh --check-deps` then Podman build (internal) |
+| `--gamenative` default | `gh` + network to GitHub releases (internal) |
 
 ---
 
-## Fetch sources and unfold
+## Bass-Core (public)
 
-### Android 17 and Android 16
+**Bass-Core** is the public x86 Lineage layer: manifest, forks, device tree, and HALs under [los-tv-x86](https://github.com/los-tv-x86).
+
+Bass-Core does **not** ship `unfold_*` scripts, `vendor_ax86-lite`, or `tools/build.sh`. Those belong to the private Lineout / Bass toolkit and are not available with a public clone. To get sources you **manually** `repo init` against the Bass-Core manifest repo ([los-tv-x86/lineage_bass_android](https://github.com/los-tv-x86/lineage_bass_android)), then `repo sync`, then build with `lunch` and `m` / `make` as below.
+
+### Sync the tree (manual `repo init`)
+
+There is no unfold step. Create an empty workspace and point `repo` at `lineage_bass_android`:
+
+```bash
+mkdir -p ~/bass-core && cd ~/bass-core
+
+# Android 17 (LineageOS 24.0) - init from the Bass-Core manifest repo
+repo init -u https://github.com/los-tv-x86/lineage_bass_android.git \
+  -b lineage-24.0 -m default.xml --git-lfs
+
+# Android 16 (LineageOS 23.2):
+# repo init -u https://github.com/los-tv-x86/lineage_bass_android.git \
+#   -b lineage-23.2 -m default.xml --git-lfs
+
+repo sync -c -j$(nproc)
+```
+
+Tips:
+
+- Do **not** look for `unfold_lineage.sh`, `unfold_bliss.sh`, or similar in Bass-Core; they are not part of this tree.
+- Start with `-j4` if Google / GitHub rate-limit you; raise jobs when the mirror allows.
+- After sync, pull LFS objects if WebView or other LFS projects still show pointer files (`git lfs pull` in those projects).
+- If someone shares a pinned `repo manifest -r` XML for a release, copy it into `.repo/manifests/` and run `repo init -m <that.xml> --git-lfs` before sync for a reproducible tree. Public Bass-Core does not require that file to build.
+
+Android 14-era public trees used Bliss-Bass manifests (`lineage-21.0`); prefer los-tv-x86 `lineage_bass_android` for 23.2 / 24.0.
+
+### Build with lunch and make
+
+```bash
+cd ~/bass-core   # your synced workspace root
+source build/envsetup.sh
+
+# Pick the lunch target for your generation (table at top of page)
+lunch lineage_x86_64_tablet-cp2a-userdebug   # Android 17
+# lunch lineage_x86_64_tablet-bp4a-userdebug # Android 16
+# lunch lineage_x86_64_tablet-ap2a-userdebug # Android 14 tablet
+# lunch lineage_x86_64_tv-ap2a-userdebug     # Android 14 TV
+
+m iso_img -j$(nproc)
+# same as: make iso_img -j$(nproc)
+```
+
+Confirm the product after lunch:
+
+```bash
+get_build_var TARGET_PRODUCT    # expect x86_64_tablet or x86_64_tv
+```
+
+Useful make goals:
+
+| Goal | What it produces |
+|------|------------------|
+| `iso_img` | Bootable live/install ISO under `out/target/product/<device>/` |
+| `otapackage` | OTA zip (`$(TARGET_PRODUCT)-ota.zip`) |
+| `bacon` | Lineage packaging helper; on x86 prefer `iso_img` for a bootable ISO |
+| single module | e.g. `m SystemUI` or other Soong modules |
+
+Incremental rebuild (keep `out/`):
+
+```bash
+m iso_img -j$(nproc)
+```
+
+Clean rebuild:
+
+```bash
+rm -rf out/
+source build/envsetup.sh
+lunch lineage_x86_64_tablet-cp2a-userdebug
+m iso_img -j$(nproc)
+```
+
+Images land under `out/target/product/x86_64_tablet/` (or `x86_64_tv/`). Exact ISO filename depends on the device / product makefiles in the Bass-Core tree.
+
+### What Bass-Core does not include
+
+Bass-Core does **not** include:
+
+- Any `unfold_*` helper (no `unfold_lineage.sh`, no `unfold_bliss.sh`)
+- `vendor/ax86-lite`, its patch queues (`patches/api-37`, etc.), or addon staging
+- `tools/build.sh` profiles (`--profile=...`, SmartDock, BootSight, FOSS caches, ...)
+- Aaropa install helpers (`--aaropa-local` / `--aaropa-fetch`)
+- Custom Navotpala / Bass signing keys from a private `vendor/ax86-lite/build/signing/` tree
+
+You get a full Lineage x86 tablet (or TV) product you can `repo init`, `lunch`, and flash. Product-line extras and white-label packaging are Lineout / licensed only.
+
+---
+
+## Internal: Bass Lineout toolkit
+
+> **Internal / licensed builders only.** `vendor_ax86-lite`, `unfold_lineage.sh`, and `tools/build.sh` are **not** public. Skip this section if you are building Bass-Core from los-tv-x86 alone.
+
+Lineout wraps Bass-Core with `vendor/ax86-lite`: API patch series, addons, profiles, Aaropa, and `./build.sh`. Generations use branches `ax86-lite-los-24.0` (A17), `ax86-lite-los-23.2` (A16), and `ax86-lite-los-21.0` (A14).
+
+### Fetch sources and unfold
+
+#### Android 17 and Android 16
 
 Layout expected by the vendor scripts:
 
 ```text
 <parent>/
-  vendor_ax86-lite/     # this git clone (ax86-lite-los-24.0 or ax86-lite-los-23.2)
+  vendor_ax86-lite/     # private git clone (ax86-lite-los-24.0 or ax86-lite-los-23.2)
   aosp-workspace/       # created/filled by unfold
 ```
 
@@ -226,7 +328,7 @@ AX86_SKIP_SYNC=1 ./build/unfold_lineage.sh --profile bass-lineage-24.0-core   # 
 
 The pinned snapshot is a fully resolved `repo manifest -r` of the Bass-Core tree. Maintainers refresh it from a synced workspace with `manifests/update-static.sh`, which leaves commercial addon repos out.
 
-### Android 14
+#### Android 14
 
 The Android 14 tree keeps the vendor tree **inside** the workspace (`aosp-workspace/vendor/ax86-lite`), and its unfold script has no profile option:
 
@@ -243,26 +345,20 @@ cd ../aosp-workspace
 git clone -b ax86-lite-los-21.0 <vendor_ax86-lite-url> vendor/ax86-lite
 ```
 
-### Private addons
+#### Private addons
 
 Private / licensed addon trees: place or clone them as instructed by your Bass contact (see also [Addon Development: Bass Lineout](addon-development.md)), then continue. On Android 16 and 17, `build.sh` also clones missing addon repos it has access to when a flag enables them.
 
----
+### Toolkit build (`./build.sh`)
 
-## Environment setup and build
+Sourcing `envsetup.sh` (with vendor linked) applies patches, integrates addons, and creates `./build.sh`. The wrapper runs `lunch` itself.
 
-```bash
-cd aosp-workspace
-source build/envsetup.sh
-lunch lineage_x86_64_tablet-cp2a-userdebug   # Android 16: ...-bp4a-userdebug, Android 14: ...-ap2a-userdebug
-```
+You can still use plain `lunch` + `m` inside a Lineout workspace for module work; export `TARGET_USE_CUSTOM_KEYS=true` before lunch when you need Bass signing keys (`build.sh --tuck`).
 
-Sourcing `envsetup.sh` runs vendor integration (patches for the tree's API level, addon integrate, device package staging) and creates the `./build.sh` wrapper at the workspace root (a symlink to `vendor/ax86-lite/tools/build.sh`). `build.sh` runs `lunch` itself, so the `lunch` line is only needed for manual `m` work.
-
-### Android 17
+#### Android 17
 
 ```bash
-# Bass-Core validation set
+# Validation set (selected addons)
 ./build.sh --profile=bass-lineage-24.0-validate
 
 # Pro profile
@@ -272,7 +368,7 @@ Sourcing `envsetup.sh` runs vendor integration (patches for the tree's API level
 ./build.sh --profile=bass-lineage-24.0-validate --extras --bass-style --style-type=materialyou
 ```
 
-### Android 16
+#### Android 16
 
 ```bash
 # Core profile
@@ -286,7 +382,7 @@ Sourcing `envsetup.sh` runs vendor integration (patches for the tree's API level
   --aaropa-local --ethernetconfig --extras
 ```
 
-### Android 14
+#### Android 14
 
 `build.sh` has no `--profile` option; it uses the active `vendor_config.cfg` (`bass-lineage-21.0`) and the flags you pass. The default lunch target is the tablet; pass `--target` for TV:
 
@@ -297,13 +393,11 @@ Sourcing `envsetup.sh` runs vendor integration (patches for the tree's API level
 
 Run `./build.sh -h` on your tree for the full flag list. Successful images land under the product out tree (`out/target/product/x86_64_tablet/`); the default make goal is `iso_img`.
 
----
-
-## Profiles
+### Profiles
 
 A profile is `configs/vendor/<id>/vendor_config.cfg` in the vendor tree. It sets the lunch and make targets and the build flags the image uses. The active profile is `vendor_config.cfg` in the vendor root, written by unfold or by `build.sh --profile=<id>`.
 
-### Android 17
+#### Android 17
 
 | Profile | Role |
 |---------|------|
@@ -331,7 +425,7 @@ Turn any command into a profile with `--save-profile` (it writes the profile and
 
 One-off options (`--clean`, `--installclean`, `--dustoff`, `--profile`, `--save-profile`) are not saved. Set `AX86_PROFILES_DIR` to keep profiles outside the vendor tree.
 
-### Android 16
+#### Android 16
 
 | Profile | Role |
 |---------|------|
@@ -340,19 +434,17 @@ One-off options (`--clean`, `--installclean`, `--dustoff`, `--profile`, `--save-
 
 Android 16 profiles set `vendor_build_flags` only; there is no inheritance or `--save-profile`.
 
-### Android 14
+#### Android 14
 
 One profile, `bass-lineage-21.0`, activated by unfold. Add features with build flags.
 
 Details: `vendor/ax86-lite/README.md` and `addons/README.md`.
 
----
+### Lineout / ax86-lite build flags
 
-## Lineout / ax86-lite build flags
+Lineout builds use `vendor/ax86-lite/tools/build.sh` (internal). The tables below group the flags by feature; **Available** says which generations have a flag (all = Android 14, 16 and 17). Always prefer `./build.sh -h` on your tree for the authoritative list. Addon flags are listed at the end of that help output.
 
-Lineout builds use `vendor/ax86-lite/tools/build.sh`. The tables below group the flags by feature; **Available** says which generations have a flag (all = Android 14, 16 and 17). Always prefer `./build.sh -h` on your tree for the authoritative list. Addon flags are listed at the end of that help output.
-
-### Build control
+#### Build control
 
 | Flag | Effect | Available |
 |------|--------|-----------|
@@ -367,7 +459,7 @@ Lineout builds use `vendor/ax86-lite/tools/build.sh`. The tables below group the
 | `--rebuild-aconfig-pb` | Do not seed `aconfig_flags.pb` from the vendor cache | A16, A17 |
 | `--package-patches` / `--api-level=N` | Export local repo commits into `patches/api-N/` | all |
 
-### Fleet and BootSight
+#### Fleet and BootSight
 
 | Flag | Effect | Available |
 |------|--------|-----------|
@@ -381,7 +473,7 @@ Lineout builds use `vendor/ax86-lite/tools/build.sh`. The tables below group the
 
 Do not combine `--bootsight` with `--fleet-mgmt=mdm`. Product overview: [Fleet Management](../features/fleet-management.md), [BootSight](../applications/BootSight/BootSight.md).
 
-### Logger, Button Manager, and Power
+#### Logger, Button Manager, and Power
 
 | Flag | Effect | Available |
 |------|--------|-----------|
@@ -392,7 +484,7 @@ Do not combine `--bootsight` with `--fleet-mgmt=mdm`. Product overview: [Fleet M
 
 `--logging-enabled` implies `--logger`. `--extras` also includes Ax86 Power. Details: [Ax86 Logger](../applications/Ax86Logger/Ax86Logger.md), [Button Manager](../applications/Ax86ButtonManager/Ax86ButtonManager.md), [Ax86 Power](../applications/Ax86Power/Ax86Power.md).
 
-### Branding and identity
+#### Branding and identity
 
 | Flag | Effect | Available |
 |------|--------|-----------|
@@ -408,7 +500,7 @@ Do not combine `--bootsight` with `--fleet-mgmt=mdm`. Product overview: [Fleet M
 
 Default without the branding flags is the Lineage boot animation and wallpaper.
 
-### Boot options and lockdown
+#### Boot options and lockdown
 
 | Flag | Effect | Available |
 |------|--------|-----------|
@@ -421,7 +513,7 @@ Default without the branding flags is the Lineage boot animation and wallpaper.
 
 Details: [Bass boot options](../setup_and_configuration/bass-boot-options.md), [Lockdown install block](../features/lockdown-install-block.md).
 
-### Aaropa installer
+#### Aaropa installer
 
 | Flag | Effect | Available |
 |------|--------|-----------|
@@ -434,7 +526,7 @@ Details: [Bass boot options](../setup_and_configuration/bass-boot-options.md), [
 
 Requires section [4. Aaropa installer](#4-aaropa-installer-podman---needed-for---aaropa-local) when using `--aaropa-local`.
 
-### Desktop and UI
+#### Desktop and UI
 
 | Flag | Effect | Available |
 |------|--------|-----------|
@@ -454,7 +546,7 @@ Requires section [4. Aaropa installer](#4-aaropa-installer-podman---needed-for--
 
 On Android 17, feature flags stay switchable at runtime: see [Feature Flags (aconfig)](aconfig-flags.md).
 
-### Apps and addons
+#### Apps and addons
 
 | Flag | Effect | Available |
 |------|--------|-----------|
@@ -475,7 +567,7 @@ On Android 17, feature flags stay switchable at runtime: see [Feature Flags (aco
 | `--linuxwindow` | LinuxWindow (Linux apps in Android; needs the addon content) | A16, A17 |
 | `--digitalis` | Digitalis ARM64-on-x86_64 native bridge (Berberis) | A16, A17 |
 
-### OTA updates
+#### OTA updates
 
 | Flag | Effect | Available |
 |------|--------|-----------|
@@ -485,7 +577,7 @@ On Android 17, feature flags stay switchable at runtime: see [Feature Flags (aco
 | `--ota-channel=NAME` | OTA channel (`ro.bass.ota.channel`); default in the table at the top | all |
 | `--otadebug` | `persist.bass.ota.debug=1` (debugging only) | all |
 
-### Hardware and platform
+#### Hardware and platform
 
 | Flag | Effect | Available |
 |------|--------|-----------|
@@ -523,11 +615,12 @@ Examples:
 
 | Topic | Doc |
 |-------|-----|
-| Addon layout and flags | [Addon Development: Bass Lineout](addon-development.md) |
-| Runtime-switchable feature flags (aconfig) | [Feature Flags (aconfig)](aconfig-flags.md) |
-| Fleet / MDM product overview | [Fleet Management](../features/fleet-management.md) |
+| Public Bass-Core sync + lunch/make | [Bass-Core (public)](#bass-core-public) on this page |
 | Product lines | [Bass Product Family Guide](../product-guide/bass-product-family.md) |
 | High-level map | [High Level Overview](bass-high-level-overview.md) |
+| Addon layout and flags (Lineout / internal) | [Addon Development: Bass Lineout](addon-development.md) |
+| Runtime-switchable feature flags (aconfig) | [Feature Flags (aconfig)](aconfig-flags.md) |
+| Fleet / MDM product overview | [Fleet Management](../features/fleet-management.md) |
 | Classic Bass OS build | [Legacy Bass OS (classic)](#legacy-bass-os-classic-android-12l) below |
 
 ---

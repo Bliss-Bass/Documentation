@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.5.3.847923432456">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.5.3.850560529937">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.5.3">
 
     <!-- Primary Meta Tags -->
-    <title>Building Bass: Lineout</title>
-    <meta name="title" content="Building Bass: Lineout">
-    <meta name="description" content="This page is the Bass: Lineout build guide (vendor/ax86-lite, tools/build.sh). Lineout is built on three LineageOS generations. Most steps are the same for all of them; where they differ, each generation has its own instructions, newest first.">
+    <title>Building Bass</title>
+    <meta name="title" content="Building Bass">
+    <meta name="description" content="This page covers two audiences:">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://docs.blisscolabs.dev/development/building-bass/">
@@ -21,34 +21,34 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://docs.blisscolabs.dev/development/building-bass/">
-    <meta property="og:title" content="Building Bass: Lineout">
-    <meta property="og:description" content="This page is the Bass: Lineout build guide (vendor/ax86-lite, tools/build.sh). Lineout is built on three LineageOS generations. Most steps are the same for all of them; where they differ, each generation has its own instructions, newest first.">
+    <meta property="og:title" content="Building Bass">
+    <meta property="og:description" content="This page covers two audiences:">
     <meta property="og:image" content="https://img.shields.io/badge/license-GPL-blue">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Building Bass: Lineout">
+    <meta property="og:image:alt" content="Building Bass">
     <meta property="og:site_name" content="Bliss Bass">
     <meta property="og:locale" content="en_US">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://docs.blisscolabs.dev/development/building-bass/">
-    <meta name="twitter:title" content="Building Bass: Lineout">
-    <meta name="twitter:description" content="This page is the Bass: Lineout build guide (vendor/ax86-lite, tools/build.sh). Lineout is built on three LineageOS generations. Most steps are the same for all of them; where they differ, each generation has its own instructions, newest first.">
+    <meta name="twitter:title" content="Building Bass">
+    <meta name="twitter:description" content="This page covers two audiences:">
     <meta name="twitter:image" content="https://img.shields.io/badge/license-GPL-blue">
-    <meta name="twitter:image:alt" content="Building Bass: Lineout">
+    <meta name="twitter:image:alt" content="Building Bass">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://docs.blisscolabs.dev/development/building-bass.md">
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../resources/css/retype.css?v=4.5.3.847923432456" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.5.3.850560529937" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.5.3.847923432456" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.5.3.850560529937" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.5.3" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.5.3.847923432456" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.5.3.847923432456" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.5.3.850560529937" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.5.3.850560529937" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -167,8 +167,32 @@
                 <doc-page-actions></doc-page-actions>
 
                 <!-- Page content  -->
-<h1 id="building-bass-lineout">Building Bass: Lineout</h1>
-<p>This page is the <strong>Bass: Lineout</strong> build guide (<code translate="no" v-pre>vendor/ax86-lite</code>, <code translate="no" v-pre>tools/build.sh</code>). Lineout is built on three LineageOS generations. Most steps are the same for all of them; where they differ, each generation has its own instructions, newest first.</p>
+<h1 id="building-bass">Building Bass</h1>
+<p>This page covers two audiences:</p>
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Audience</th>
+<th>What you build</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Public / community</strong></td>
+<td><strong>Bass-Core</strong> (x86 Lineage tree from <a href="https://github.com/los-tv-x86">los-tv-x86</a>)</td>
+<td>Manual <code translate="no" v-pre>repo init -u .../lineage_bass_android.git</code>, <code translate="no" v-pre>repo sync</code>, then <code translate="no" v-pre>lunch</code> + <code translate="no" v-pre>m</code> / <code translate="no" v-pre>make</code> (no <code translate="no" v-pre>unfold_*</code>)</td>
+</tr>
+<tr>
+<td><strong>Internal / licensed</strong></td>
+<td><strong>Bass: Lineout</strong> product images (<code translate="no" v-pre>vendor/ax86-lite</code>, addons, profiles)</td>
+<td>Private <code translate="no" v-pre>unfold_lineage.sh</code> / <code translate="no" v-pre>tools/build.sh</code> toolkit (not published)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Most people reading this want <strong>Bass-Core</strong>. That tree has <strong>no</strong> unfold scripts; you init Lineage yourself from <code translate="no" v-pre>lineage_bass_android</code>. See <doc-anchor-trigger to="#bass-core-public">Bass-Core (public)</doc-anchor-trigger>. Lineout toolkit steps are under <doc-anchor-trigger to="#internal-bass-lineout-toolkit">Internal: Bass Lineout toolkit</doc-anchor-trigger> only for builders who already have vendor access.</p>
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -187,22 +211,10 @@
 <td>21.0</td>
 </tr>
 <tr>
-<td>Vendor branch</td>
-<td><code translate="no" v-pre>ax86-lite-los-24.0</code></td>
-<td><code translate="no" v-pre>ax86-lite-los-23.2</code></td>
-<td><code translate="no" v-pre>ax86-lite-los-21.0</code></td>
-</tr>
-<tr>
-<td>Source manifest</td>
-<td><code translate="no" v-pre>los-tv-x86/lineage_bass_android</code>, <code translate="no" v-pre>lineage-24.0</code></td>
-<td><code translate="no" v-pre>los-tv-x86/lineage_bass_android</code>, <code translate="no" v-pre>lineage-23.2</code></td>
-<td><code translate="no" v-pre>Bliss-Bass/lineage_bass_android</code>, <code translate="no" v-pre>lineage-21.0</code></td>
-</tr>
-<tr>
-<td>Pinned snapshot</td>
-<td><code translate="no" v-pre>manifests/bass-lineage-24.0-static.xml</code></td>
-<td><code translate="no" v-pre>manifests/bass-lineage-23.2-static.xml</code></td>
-<td><code translate="no" v-pre>manifests/bass-lineage-21.0-static.xml</code></td>
+<td>Public manifest</td>
+<td><a href="https://github.com/los-tv-x86/lineage_bass_android">los-tv-x86/lineage_bass_android</a>, <code translate="no" v-pre>lineage-24.0</code></td>
+<td>same org, <code translate="no" v-pre>lineage-23.2</code></td>
+<td>Bliss-Bass <code translate="no" v-pre>lineage_bass_android</code>, <code translate="no" v-pre>lineage-21.0</code> (legacy)</td>
 </tr>
 <tr>
 <td>Lunch target</td>
@@ -210,30 +222,11 @@
 <td><code translate="no" v-pre>lineage_x86_64_tablet-bp4a-userdebug</code></td>
 <td><code translate="no" v-pre>lineage_x86_64_tablet-ap2a-userdebug</code> (TV: <code translate="no" v-pre>lineage_x86_64_tv-ap2a-userdebug</code>)</td>
 </tr>
-<tr>
-<td>Patch sets</td>
-<td><code translate="no" v-pre>patches/api-37</code></td>
-<td><code translate="no" v-pre>patches/api-36</code></td>
-<td><code translate="no" v-pre>patches/api-34</code></td>
-</tr>
-<tr>
-<td>Profiles</td>
-<td><code translate="no" v-pre>bass-lineage-24.0-base</code>, <code translate="no" v-pre>-validate</code>, <code translate="no" v-pre>-core</code>, <code translate="no" v-pre>-pro</code>, <code translate="no" v-pre>-desktop</code></td>
-<td><code translate="no" v-pre>bass-lineage-23.2-core</code>, <code translate="no" v-pre>-pro</code></td>
-<td><code translate="no" v-pre>bass-lineage-21.0</code> (no <code translate="no" v-pre>--profile</code> option)</td>
-</tr>
-<tr>
-<td>Default OTA channel</td>
-<td><code translate="no" v-pre>lineout-24.0</code></td>
-<td><code translate="no" v-pre>lineout-23.2</code></td>
-<td><code translate="no" v-pre>lineout-21.0</code></td>
-</tr>
 </tbody>
 </table>
 </div>
-<p>Classic <strong>Bass OS (Android 12L)</strong> instructions are retained in full under <doc-anchor-trigger to="#legacy-bass-os-classic-android-12l">Legacy Bass OS (classic, Android 12L)</doc-anchor-trigger>. Do not mix the two flows.</p>
-<p>The build tooling has grown through several generations, each a rewrite of the last: <a href="https://github.com/android-generic/vendor_ag">vendor_ag</a> and <a href="https://github.com/android-generic/ag-project-manager">ag-project-manager</a> (Android-Generic), then the Bass toolkit (classic Bass OS), then ax86-lite (Lineout), first on Android 14 and reworked for Android 16 and 17. That is why the Android 14 steps below look different.</p>
-<p>Licensed private addons and white-label assets are supplied separately to licensed builders. Public docs do not cover bypassing licensing.</p>
+<p>Classic <strong>Bass OS (Android 12L)</strong> is under <doc-anchor-trigger to="#legacy-bass-os-classic-android-12l">Legacy Bass OS (classic, Android 12L)</doc-anchor-trigger>. Do not mix that flow with Bass-Core / Lineout.</p>
+<p>Licensed private addons and white-label assets are supplied separately to licensed builders. Public docs do not cover bypassing licensing or redistributing the private toolkit.</p>
 <hr>
 <h2 id="machine-requirements">Machine requirements</h2>
 <div class="table-wrapper scrollbar overflow-hidden">
@@ -271,7 +264,7 @@
 <p>First sync and full image can take many hours depending on network and hardware.</p>
 <hr>
 <h2 id="host-dependencies">Host dependencies</h2>
-<p>Install these <strong>before</strong> <code translate="no" v-pre>repo sync</code> / <code translate="no" v-pre>./build/unfold_lineage.sh</code> / <code translate="no" v-pre>./build.sh</code>. Prefer <code translate="no" v-pre>apt</code> packages on Ubuntu; use the optional blocks only when you need that feature.</p>
+<p>Install these <strong>before</strong> <code translate="no" v-pre>repo sync</code>. Prefer <code translate="no" v-pre>apt</code> on Ubuntu. Sections marked <strong>(Lineout / internal)</strong> are only needed if you have the private toolkit.</p>
 <h3 id="1-base-build-packages-aosp--lineage--iso-tools">1. Base build packages (AOSP / Lineage + ISO tools)</h3>
 <p>Enable <code translate="no" v-pre>i386</code> multiarch once (needed for some 32-bit linker/ncurses packages on x86_64 hosts):</p>
 <div id="1-base-build-packages-aosp--lineage--iso-tools-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -299,9 +292,9 @@ sudo apt-get update</code></pre>
 <li><code translate="no" v-pre>rustc</code> / <code translate="no" v-pre>bindgen</code> are used by parts of the Android / Mesa stack. Prefer distro packages; a separate <code translate="no" v-pre>rustup</code> toolchain is not required for a normal Lineout image.</li>
 <li><code translate="no" v-pre>openjdk-17-jdk</code> covers host Java needs (signing helpers, some app tooling). Newer JDKs may work; 17 is the safe default.</li>
 </ul>
-<h3 id="2-lineout-host-packages-ax86_setupsh">2. Lineout host packages (<code translate="no" v-pre>ax86_setup.sh</code>)</h3>
-<p><code translate="no" v-pre>vendor/ax86-lite/build/ax86_setup.sh</code> hard-checks these (kernel <code translate="no" v-pre>.deb</code> packaging and related host work):</p>
-<div id="2-lineout-host-packages-ax86_setupsh-code-1" class="codeblock-wrapper"><doc-codeblock>
+<h3 id="2-lineout-host-packages-ax86_setupsh-lineout--internal">2. Lineout host packages (<code translate="no" v-pre>ax86_setup.sh</code>) (Lineout / internal)</h3>
+<p>Only if you use <code translate="no" v-pre>vendor/ax86-lite</code>. <code translate="no" v-pre>build/ax86_setup.sh</code> hard-checks these (kernel <code translate="no" v-pre>.deb</code> packaging and related host work):</p>
+<div id="2-lineout-host-packages-ax86_setupsh-lineout--internal-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo apt-get install -y \
   debhelper dpkg-dev bc bison flex libssl-dev rsync cpio unzip libdw-dev</code></pre>
 </doc-codeblock></div>
@@ -312,16 +305,16 @@ sudo apt-get update</code></pre>
 sudo pip3 install --user jinja2 ply pyyaml pyelftools</code></pre>
 </doc-codeblock></div>
 <p>If your distro already ships usable <code translate="no" v-pre>python3-jinja2</code> / <code translate="no" v-pre>python3-yaml</code> / <code translate="no" v-pre>python3-ply</code> / <code translate="no" v-pre>python3-pyelftools</code>, prefer <code translate="no" v-pre>apt</code> over <code translate="no" v-pre>pip3</code>.</p>
-<h3 id="4-aaropa-installer-podman---needed-for---aaropa-local">4. Aaropa installer (Podman) - needed for <code translate="no" v-pre>--aaropa-local</code></h3>
-<p>Lineout ISOs use the <strong>Aaropa</strong> installer. Building <code translate="no" v-pre>install.sfs</code> on the host uses <strong>rootless Podman</strong> (preferred) via <code translate="no" v-pre>bootable/aaropa/build/aaropa-prebuilt.sh</code>.</p>
-<div id="4-aaropa-installer-podman---needed-for---aaropa-local-code-1" class="codeblock-wrapper"><doc-codeblock>
+<h3 id="4-aaropa-installer-podman-lineout--internal">4. Aaropa installer (Podman) (Lineout / internal)</h3>
+<p>Lineout product ISOs use the <strong>Aaropa</strong> installer. Building <code translate="no" v-pre>install.sfs</code> on the host uses <strong>rootless Podman</strong> (preferred) via <code translate="no" v-pre>bootable/aaropa/build/aaropa-prebuilt.sh</code>. Not required for a plain Bass-Core <code translate="no" v-pre>m iso_img</code> unless your device makefile expects a local Aaropa tree.</p>
+<div id="4-aaropa-installer-podman-lineout--internal-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo apt-get install -y \
   podman uidmap slirp4netns fuse-overlayfs passt \
   squashfs-tools p7zip-full curl git rsync</code></pre>
 </doc-codeblock></div>
 <p><code translate="no" v-pre>passt</code> provides <code translate="no" v-pre>pasta</code> (Podman 5.x default networking). Older hosts may use <code translate="no" v-pre>slirp4netns</code> instead; install both if unsure.</p>
 <p>Configure rootless Podman (one-time):</p>
-<div id="4-aaropa-installer-podman---needed-for---aaropa-local-code-2" class="codeblock-wrapper"><doc-codeblock>
+<div id="4-aaropa-installer-podman-lineout--internal-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash"># Confirm unprivileged user namespaces are allowed (should be 1)
 cat /proc/sys/kernel/unprivileged_userns_clone
 
@@ -330,11 +323,11 @@ cat /proc/sys/kernel/unprivileged_userns_clone
 grep &quot;^$USER:&quot; /etc/subuid /etc/subgid</code></pre>
 </doc-codeblock></div>
 <p>If entries are missing, add them as root (adjust IDs if your site policy differs), then log out and back in:</p>
-<div id="4-aaropa-installer-podman---needed-for---aaropa-local-code-3" class="codeblock-wrapper"><doc-codeblock>
+<div id="4-aaropa-installer-podman-lineout--internal-code-3" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo usermod --add-subuids 100000-165535 --add-subgids 100000-165535 &quot;$USER&quot;</code></pre>
 </doc-codeblock></div>
 <p>Verify Aaropa deps (prints an <code translate="no" v-pre>apt install</code> line if anything is missing):</p>
-<div id="4-aaropa-installer-podman---needed-for---aaropa-local-code-4" class="codeblock-wrapper"><doc-codeblock>
+<div id="4-aaropa-installer-podman-lineout--internal-code-4" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash"># From the AOSP workspace root after sync
 bash bootable/aaropa/build/aaropa-prebuilt.sh --check-deps</code></pre>
 </doc-codeblock></div>
@@ -353,16 +346,16 @@ source ~/.bashrc
 
 git lfs install</code></pre>
 </doc-codeblock></div>
-<p><code translate="no" v-pre>unfold_lineage.sh</code> runs <code translate="no" v-pre>repo init ... --git-lfs</code>.</p>
-<h3 id="6-optional-gamenative---gamenative">6. Optional: GameNative (<code translate="no" v-pre>--gamenative</code>)</h3>
+<p>Bass-Core <code translate="no" v-pre>repo init</code> should also use <code translate="no" v-pre>--git-lfs</code> (Chromium WebView and other LFS projects).</p>
+<h3 id="6-optional-gamenative---gamenative-lineout--internal">6. Optional: GameNative (<code translate="no" v-pre>--gamenative</code>) (Lineout / internal)</h3>
 <p>Default path downloads a CI-signed APK with the <strong>GitHub CLI</strong> (no local Vulkan compile):</p>
-<div id="6-optional-gamenative---gamenative-code-1" class="codeblock-wrapper"><doc-codeblock>
+<div id="6-optional-gamenative---gamenative-lineout--internal-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo apt-get install -y gh
 gh auth login</code></pre>
 </doc-codeblock></div>
 <p>Then <code translate="no" v-pre>vendor/ax86-lite/build/gamenative_build.sh</code> (or enable <code translate="no" v-pre>--gamenative</code> so setup stages it).</p>
 <p><strong>Local from-source GameNative</strong> (dev only: Podman/Docker container builds + Gradle) additionally needs:</p>
-<div id="6-optional-gamenative---gamenative-code-2" class="codeblock-wrapper"><doc-codeblock>
+<div id="6-optional-gamenative---gamenative-lineout--internal-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash"># Same Podman stack as Aaropa (section 4), plus:
 sudo apt-get install -y \
   openjdk-17-jdk \
@@ -422,31 +415,136 @@ sudo apt-get install -y \
 </thead>
 <tbody>
 <tr>
-<td>Every <code translate="no" v-pre>source build/envsetup.sh</code> / Lineout setup</td>
-<td><code translate="no" v-pre>build/ax86_setup.sh</code> -&gt; <code translate="no" v-pre>check_host_dependencies</code></td>
+<td>Bass-Core public build</td>
+<td>Host packages in sections 1, 3, 5; then <code translate="no" v-pre>lunch</code> / <code translate="no" v-pre>m</code></td>
+</tr>
+<tr>
+<td>Every Lineout <code translate="no" v-pre>source build/envsetup.sh</code></td>
+<td><code translate="no" v-pre>build/ax86_setup.sh</code> -&gt; <code translate="no" v-pre>check_host_dependencies</code> (internal)</td>
 </tr>
 <tr>
 <td>GameNative guest Vulkan (optional)</td>
-<td><code translate="no" v-pre>check_guest_graphics_dependencies</code> (warn only)</td>
+<td><code translate="no" v-pre>check_guest_graphics_dependencies</code> (warn only; internal)</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--aaropa-local</code></td>
-<td><code translate="no" v-pre>aaropa-prebuilt.sh --check-deps</code> then Podman build</td>
+<td><code translate="no" v-pre>aaropa-prebuilt.sh --check-deps</code> then Podman build (internal)</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--gamenative</code> default</td>
-<td><code translate="no" v-pre>gh</code> + network to GitHub releases</td>
+<td><code translate="no" v-pre>gh</code> + network to GitHub releases (internal)</td>
 </tr>
 </tbody>
 </table>
 </div>
 <hr>
-<h2 id="fetch-sources-and-unfold">Fetch sources and unfold</h2>
-<h3 id="android-17-and-android-16">Android 17 and Android 16</h3>
+<h2 id="bass-core-public">Bass-Core (public)</h2>
+<p><strong>Bass-Core</strong> is the public x86 Lineage layer: manifest, forks, device tree, and HALs under <a href="https://github.com/los-tv-x86">los-tv-x86</a>.</p>
+<p>Bass-Core does <strong>not</strong> ship <code translate="no" v-pre>unfold_*</code> scripts, <code translate="no" v-pre>vendor_ax86-lite</code>, or <code translate="no" v-pre>tools/build.sh</code>. Those belong to the private Lineout / Bass toolkit and are not available with a public clone. To get sources you <strong>manually</strong> <code translate="no" v-pre>repo init</code> against the Bass-Core manifest repo (<a href="https://github.com/los-tv-x86/lineage_bass_android">los-tv-x86/lineage_bass_android</a>), then <code translate="no" v-pre>repo sync</code>, then build with <code translate="no" v-pre>lunch</code> and <code translate="no" v-pre>m</code> / <code translate="no" v-pre>make</code> as below.</p>
+<h3 id="sync-the-tree-manual-repo-init">Sync the tree (manual <code translate="no" v-pre>repo init</code>)</h3>
+<p>There is no unfold step. Create an empty workspace and point <code translate="no" v-pre>repo</code> at <code translate="no" v-pre>lineage_bass_android</code>:</p>
+<div id="sync-the-tree-manual-repo-init-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">mkdir -p ~/bass-core &amp;&amp; cd ~/bass-core
+
+# Android 17 (LineageOS 24.0) - init from the Bass-Core manifest repo
+repo init -u https://github.com/los-tv-x86/lineage_bass_android.git \
+  -b lineage-24.0 -m default.xml --git-lfs
+
+# Android 16 (LineageOS 23.2):
+# repo init -u https://github.com/los-tv-x86/lineage_bass_android.git \
+#   -b lineage-23.2 -m default.xml --git-lfs
+
+repo sync -c -j$(nproc)</code></pre>
+</doc-codeblock></div>
+<p>Tips:</p>
+<ul>
+<li>Do <strong>not</strong> look for <code translate="no" v-pre>unfold_lineage.sh</code>, <code translate="no" v-pre>unfold_bliss.sh</code>, or similar in Bass-Core; they are not part of this tree.</li>
+<li>Start with <code translate="no" v-pre>-j4</code> if Google / GitHub rate-limit you; raise jobs when the mirror allows.</li>
+<li>After sync, pull LFS objects if WebView or other LFS projects still show pointer files (<code translate="no" v-pre>git lfs pull</code> in those projects).</li>
+<li>If someone shares a pinned <code translate="no" v-pre>repo manifest -r</code> XML for a release, copy it into <code translate="no" v-pre>.repo/manifests/</code> and run <code translate="no" v-pre>repo init -m &lt;that.xml&gt; --git-lfs</code> before sync for a reproducible tree. Public Bass-Core does not require that file to build.</li>
+</ul>
+<p>Android 14-era public trees used Bliss-Bass manifests (<code translate="no" v-pre>lineage-21.0</code>); prefer los-tv-x86 <code translate="no" v-pre>lineage_bass_android</code> for 23.2 / 24.0.</p>
+<h3 id="build-with-lunch-and-make">Build with lunch and make</h3>
+<div id="build-with-lunch-and-make-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">cd ~/bass-core   # your synced workspace root
+source build/envsetup.sh
+
+# Pick the lunch target for your generation (table at top of page)
+lunch lineage_x86_64_tablet-cp2a-userdebug   # Android 17
+# lunch lineage_x86_64_tablet-bp4a-userdebug # Android 16
+# lunch lineage_x86_64_tablet-ap2a-userdebug # Android 14 tablet
+# lunch lineage_x86_64_tv-ap2a-userdebug     # Android 14 TV
+
+m iso_img -j$(nproc)
+# same as: make iso_img -j$(nproc)</code></pre>
+</doc-codeblock></div>
+<p>Confirm the product after lunch:</p>
+<div id="build-with-lunch-and-make-code-2" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">get_build_var TARGET_PRODUCT    # expect x86_64_tablet or x86_64_tv</code></pre>
+</doc-codeblock></div>
+<p>Useful make goals:</p>
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Goal</th>
+<th>What it produces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>iso_img</code></td>
+<td>Bootable live/install ISO under <code translate="no" v-pre>out/target/product/&lt;device&gt;/</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>otapackage</code></td>
+<td>OTA zip (<code translate="no" v-pre>$(TARGET_PRODUCT)-ota.zip</code>)</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>bacon</code></td>
+<td>Lineage packaging helper; on x86 prefer <code translate="no" v-pre>iso_img</code> for a bootable ISO</td>
+</tr>
+<tr>
+<td>single module</td>
+<td>e.g. <code translate="no" v-pre>m SystemUI</code> or other Soong modules</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Incremental rebuild (keep <code translate="no" v-pre>out/</code>):</p>
+<div id="build-with-lunch-and-make-code-3" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">m iso_img -j$(nproc)</code></pre>
+</doc-codeblock></div>
+<p>Clean rebuild:</p>
+<div id="build-with-lunch-and-make-code-4" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">rm -rf out/
+source build/envsetup.sh
+lunch lineage_x86_64_tablet-cp2a-userdebug
+m iso_img -j$(nproc)</code></pre>
+</doc-codeblock></div>
+<p>Images land under <code translate="no" v-pre>out/target/product/x86_64_tablet/</code> (or <code translate="no" v-pre>x86_64_tv/</code>). Exact ISO filename depends on the device / product makefiles in the Bass-Core tree.</p>
+<h3 id="what-bass-core-does-not-include">What Bass-Core does not include</h3>
+<p>Bass-Core does <strong>not</strong> include:</p>
+<ul>
+<li>Any <code translate="no" v-pre>unfold_*</code> helper (no <code translate="no" v-pre>unfold_lineage.sh</code>, no <code translate="no" v-pre>unfold_bliss.sh</code>)</li>
+<li><code translate="no" v-pre>vendor/ax86-lite</code>, its patch queues (<code translate="no" v-pre>patches/api-37</code>, etc.), or addon staging</li>
+<li><code translate="no" v-pre>tools/build.sh</code> profiles (<code translate="no" v-pre>--profile=...</code>, SmartDock, BootSight, FOSS caches, ...)</li>
+<li>Aaropa install helpers (<code translate="no" v-pre>--aaropa-local</code> / <code translate="no" v-pre>--aaropa-fetch</code>)</li>
+<li>Custom Navotpala / Bass signing keys from a private <code translate="no" v-pre>vendor/ax86-lite/build/signing/</code> tree</li>
+</ul>
+<p>You get a full Lineage x86 tablet (or TV) product you can <code translate="no" v-pre>repo init</code>, <code translate="no" v-pre>lunch</code>, and flash. Product-line extras and white-label packaging are Lineout / licensed only.</p>
+<hr>
+<h2 id="internal-bass-lineout-toolkit">Internal: Bass Lineout toolkit</h2>
+<blockquote>
+<p><strong>Internal / licensed builders only.</strong> <code translate="no" v-pre>vendor_ax86-lite</code>, <code translate="no" v-pre>unfold_lineage.sh</code>, and <code translate="no" v-pre>tools/build.sh</code> are <strong>not</strong> public. Skip this section if you are building Bass-Core from los-tv-x86 alone.</p>
+</blockquote>
+<p>Lineout wraps Bass-Core with <code translate="no" v-pre>vendor/ax86-lite</code>: API patch series, addons, profiles, Aaropa, and <code translate="no" v-pre>./build.sh</code>. Generations use branches <code translate="no" v-pre>ax86-lite-los-24.0</code> (A17), <code translate="no" v-pre>ax86-lite-los-23.2</code> (A16), and <code translate="no" v-pre>ax86-lite-los-21.0</code> (A14).</p>
+<h3 id="fetch-sources-and-unfold">Fetch sources and unfold</h3>
+<h4 id="android-17-and-android-16">Android 17 and Android 16</h4>
 <p>Layout expected by the vendor scripts:</p>
 <div id="android-17-and-android-16-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">&lt;parent&gt;/
-  vendor_ax86-lite/     # this git clone (ax86-lite-los-24.0 or ax86-lite-los-23.2)
+  vendor_ax86-lite/     # private git clone (ax86-lite-los-24.0 or ax86-lite-los-23.2)
   aosp-workspace/       # created/filled by unfold</code></pre>
 </doc-codeblock></div>
 <div id="android-17-and-android-16-code-2" class="codeblock-wrapper"><doc-codeblock>
@@ -466,7 +564,7 @@ cd vendor_ax86-lite
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">AX86_SKIP_SYNC=1 ./build/unfold_lineage.sh --profile bass-lineage-24.0-core   # or ...-23.2-core</code></pre>
 </doc-codeblock></div>
 <p>The pinned snapshot is a fully resolved <code translate="no" v-pre>repo manifest -r</code> of the Bass-Core tree. Maintainers refresh it from a synced workspace with <code translate="no" v-pre>manifests/update-static.sh</code>, which leaves commercial addon repos out.</p>
-<h3 id="android-14">Android 14</h3>
+<h4 id="android-14">Android 14</h4>
 <p>The Android 14 tree keeps the vendor tree <strong>inside</strong> the workspace (<code translate="no" v-pre>aosp-workspace/vendor/ax86-lite</code>), and its unfold script has no profile option:</p>
 <div id="android-14-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">git clone -b ax86-lite-los-21.0 &lt;vendor_ax86-lite-url&gt; vendor_ax86-lite
@@ -478,19 +576,14 @@ cd vendor_ax86-lite
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">cd ../aosp-workspace
 git clone -b ax86-lite-los-21.0 &lt;vendor_ax86-lite-url&gt; vendor/ax86-lite</code></pre>
 </doc-codeblock></div>
-<h3 id="private-addons">Private addons</h3>
+<h4 id="private-addons">Private addons</h4>
 <p>Private / licensed addon trees: place or clone them as instructed by your Bass contact (see also <a href="../addon-development/">Addon Development: Bass Lineout</a>), then continue. On Android 16 and 17, <code translate="no" v-pre>build.sh</code> also clones missing addon repos it has access to when a flag enables them.</p>
-<hr>
-<h2 id="environment-setup-and-build">Environment setup and build</h2>
-<div id="environment-setup-and-build-code-1" class="codeblock-wrapper"><doc-codeblock>
-<pre translate="no" class="language-bash"><code v-pre class="language-bash">cd aosp-workspace
-source build/envsetup.sh
-lunch lineage_x86_64_tablet-cp2a-userdebug   # Android 16: ...-bp4a-userdebug, Android 14: ...-ap2a-userdebug</code></pre>
-</doc-codeblock></div>
-<p>Sourcing <code translate="no" v-pre>envsetup.sh</code> runs vendor integration (patches for the tree&#x27;s API level, addon integrate, device package staging) and creates the <code translate="no" v-pre>./build.sh</code> wrapper at the workspace root (a symlink to <code translate="no" v-pre>vendor/ax86-lite/tools/build.sh</code>). <code translate="no" v-pre>build.sh</code> runs <code translate="no" v-pre>lunch</code> itself, so the <code translate="no" v-pre>lunch</code> line is only needed for manual <code translate="no" v-pre>m</code> work.</p>
-<h3 id="android-17">Android 17</h3>
+<h3 id="toolkit-build-buildsh">Toolkit build (<code translate="no" v-pre>./build.sh</code>)</h3>
+<p>Sourcing <code translate="no" v-pre>envsetup.sh</code> (with vendor linked) applies patches, integrates addons, and creates <code translate="no" v-pre>./build.sh</code>. The wrapper runs <code translate="no" v-pre>lunch</code> itself.</p>
+<p>You can still use plain <code translate="no" v-pre>lunch</code> + <code translate="no" v-pre>m</code> inside a Lineout workspace for module work; export <code translate="no" v-pre>TARGET_USE_CUSTOM_KEYS=true</code> before lunch when you need Bass signing keys (<code translate="no" v-pre>build.sh --tuck</code>).</p>
+<h4 id="android-17">Android 17</h4>
 <div id="android-17-code-1" class="codeblock-wrapper"><doc-codeblock>
-<pre translate="no" class="language-bash"><code v-pre class="language-bash"># Bass-Core validation set
+<pre translate="no" class="language-bash"><code v-pre class="language-bash"># Validation set (selected addons)
 ./build.sh --profile=bass-lineage-24.0-validate
 
 # Pro profile
@@ -499,7 +592,7 @@ lunch lineage_x86_64_tablet-cp2a-userdebug   # Android 16: ...-bp4a-userdebug, A
 # A profile plus extra flags (flags on the command line add to / override the profile)
 ./build.sh --profile=bass-lineage-24.0-validate --extras --bass-style --style-type=materialyou</code></pre>
 </doc-codeblock></div>
-<h3 id="android-16">Android 16</h3>
+<h4 id="android-16">Android 16</h4>
 <div id="android-16-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash"># Core profile
 ./build.sh --profile=bass-lineage-23.2-core --clean
@@ -511,17 +604,16 @@ lunch lineage_x86_64_tablet-cp2a-userdebug   # Android 16: ...-bp4a-userdebug, A
 ./build.sh --profile=bass-lineage-23.2-pro --clean \
   --aaropa-local --ethernetconfig --extras</code></pre>
 </doc-codeblock></div>
-<h3 id="android-14-1">Android 14</h3>
+<h4 id="android-14-1">Android 14</h4>
 <p><code translate="no" v-pre>build.sh</code> has no <code translate="no" v-pre>--profile</code> option; it uses the active <code translate="no" v-pre>vendor_config.cfg</code> (<code translate="no" v-pre>bass-lineage-21.0</code>) and the flags you pass. The default lunch target is the tablet; pass <code translate="no" v-pre>--target</code> for TV:</p>
 <div id="android-14-1-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">./build.sh --clean --aaropa-local --ethernetconfig --extras
 ./build.sh --target=lineage_x86_64_tv-ap2a-userdebug --extras</code></pre>
 </doc-codeblock></div>
 <p>Run <code translate="no" v-pre>./build.sh -h</code> on your tree for the full flag list. Successful images land under the product out tree (<code translate="no" v-pre>out/target/product/x86_64_tablet/</code>); the default make goal is <code translate="no" v-pre>iso_img</code>.</p>
-<hr>
-<h2 id="profiles">Profiles</h2>
+<h3 id="profiles">Profiles</h3>
 <p>A profile is <code translate="no" v-pre>configs/vendor/&lt;id&gt;/vendor_config.cfg</code> in the vendor tree. It sets the lunch and make targets and the build flags the image uses. The active profile is <code translate="no" v-pre>vendor_config.cfg</code> in the vendor root, written by unfold or by <code translate="no" v-pre>build.sh --profile=&lt;id&gt;</code>.</p>
-<h3 id="android-17-1">Android 17</h3>
+<h4 id="android-17-1">Android 17</h4>
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -586,7 +678,7 @@ lunch lineage_x86_64_tablet-cp2a-userdebug   # Android 16: ...-bp4a-userdebug, A
 ./build.sh --profile=bass-lineage-24.0-kiosk</code></pre>
 </doc-codeblock></div>
 <p>One-off options (<code translate="no" v-pre>--clean</code>, <code translate="no" v-pre>--installclean</code>, <code translate="no" v-pre>--dustoff</code>, <code translate="no" v-pre>--profile</code>, <code translate="no" v-pre>--save-profile</code>) are not saved. Set <code translate="no" v-pre>AX86_PROFILES_DIR</code> to keep profiles outside the vendor tree.</p>
-<h3 id="android-16-1">Android 16</h3>
+<h4 id="android-16-1">Android 16</h4>
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -608,13 +700,12 @@ lunch lineage_x86_64_tablet-cp2a-userdebug   # Android 16: ...-bp4a-userdebug, A
 </table>
 </div>
 <p>Android 16 profiles set <code translate="no" v-pre>vendor_build_flags</code> only; there is no inheritance or <code translate="no" v-pre>--save-profile</code>.</p>
-<h3 id="android-14-2">Android 14</h3>
+<h4 id="android-14-2">Android 14</h4>
 <p>One profile, <code translate="no" v-pre>bass-lineage-21.0</code>, activated by unfold. Add features with build flags.</p>
 <p>Details: <code translate="no" v-pre>vendor/ax86-lite/README.md</code> and <code translate="no" v-pre>addons/README.md</code>.</p>
-<hr>
-<h2 id="lineout--ax86-lite-build-flags">Lineout / ax86-lite build flags</h2>
-<p>Lineout builds use <code translate="no" v-pre>vendor/ax86-lite/tools/build.sh</code>. The tables below group the flags by feature; <strong>Available</strong> says which generations have a flag (all = Android 14, 16 and 17). Always prefer <code translate="no" v-pre>./build.sh -h</code> on your tree for the authoritative list. Addon flags are listed at the end of that help output.</p>
-<h3 id="build-control">Build control</h3>
+<h3 id="lineout--ax86-lite-build-flags">Lineout / ax86-lite build flags</h3>
+<p>Lineout builds use <code translate="no" v-pre>vendor/ax86-lite/tools/build.sh</code> (internal). The tables below group the flags by feature; <strong>Available</strong> says which generations have a flag (all = Android 14, 16 and 17). Always prefer <code translate="no" v-pre>./build.sh -h</code> on your tree for the authoritative list. Addon flags are listed at the end of that help output.</p>
+<h4 id="build-control">Build control</h4>
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -678,7 +769,7 @@ lunch lineage_x86_64_tablet-cp2a-userdebug   # Android 16: ...-bp4a-userdebug, A
 </tbody>
 </table>
 </div>
-<h3 id="fleet-and-bootsight">Fleet and BootSight</h3>
+<h4 id="fleet-and-bootsight">Fleet and BootSight</h4>
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -728,7 +819,7 @@ lunch lineage_x86_64_tablet-cp2a-userdebug   # Android 16: ...-bp4a-userdebug, A
 </table>
 </div>
 <p>Do not combine <code translate="no" v-pre>--bootsight</code> with <code translate="no" v-pre>--fleet-mgmt=mdm</code>. Product overview: <a href="../../features/fleet-management/">Fleet Management</a>, <a href="../../applications/bootsight/">BootSight</a>.</p>
-<h3 id="logger-button-manager-and-power">Logger, Button Manager, and Power</h3>
+<h4 id="logger-button-manager-and-power">Logger, Button Manager, and Power</h4>
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -763,7 +854,7 @@ lunch lineage_x86_64_tablet-cp2a-userdebug   # Android 16: ...-bp4a-userdebug, A
 </table>
 </div>
 <p><code translate="no" v-pre>--logging-enabled</code> implies <code translate="no" v-pre>--logger</code>. <code translate="no" v-pre>--extras</code> also includes Ax86 Power. Details: <a href="../../applications/ax86logger/">Ax86 Logger</a>, <a href="../../applications/ax86buttonmanager/">Button Manager</a>, <a href="../../applications/ax86power/">Ax86 Power</a>.</p>
-<h3 id="branding-and-identity">Branding and identity</h3>
+<h4 id="branding-and-identity">Branding and identity</h4>
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -823,7 +914,7 @@ lunch lineage_x86_64_tablet-cp2a-userdebug   # Android 16: ...-bp4a-userdebug, A
 </table>
 </div>
 <p>Default without the branding flags is the Lineage boot animation and wallpaper.</p>
-<h3 id="boot-options-and-lockdown">Boot options and lockdown</h3>
+<h4 id="boot-options-and-lockdown">Boot options and lockdown</h4>
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -868,7 +959,7 @@ lunch lineage_x86_64_tablet-cp2a-userdebug   # Android 16: ...-bp4a-userdebug, A
 </table>
 </div>
 <p>Details: <a href="../../setup_and_configuration/bass-boot-options/">Bass boot options</a>, <a href="../../features/lockdown-install-block/">Lockdown install block</a>.</p>
-<h3 id="aaropa-installer">Aaropa installer</h3>
+<h4 id="aaropa-installer">Aaropa installer</h4>
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -913,7 +1004,7 @@ lunch lineage_x86_64_tablet-cp2a-userdebug   # Android 16: ...-bp4a-userdebug, A
 </table>
 </div>
 <p>Requires section <doc-anchor-trigger to="#4-aaropa-installer-podman---needed-for---aaropa-local">4. Aaropa installer</doc-anchor-trigger> when using <code translate="no" v-pre>--aaropa-local</code>.</p>
-<h3 id="desktop-and-ui">Desktop and UI</h3>
+<h4 id="desktop-and-ui">Desktop and UI</h4>
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -993,7 +1084,7 @@ lunch lineage_x86_64_tablet-cp2a-userdebug   # Android 16: ...-bp4a-userdebug, A
 </table>
 </div>
 <p>On Android 17, feature flags stay switchable at runtime: see <a href="../aconfig-flags/">Feature Flags (aconfig)</a>.</p>
-<h3 id="apps-and-addons">Apps and addons</h3>
+<h4 id="apps-and-addons">Apps and addons</h4>
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -1087,7 +1178,7 @@ lunch lineage_x86_64_tablet-cp2a-userdebug   # Android 16: ...-bp4a-userdebug, A
 </tbody>
 </table>
 </div>
-<h3 id="ota-updates">OTA updates</h3>
+<h4 id="ota-updates">OTA updates</h4>
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -1126,7 +1217,7 @@ lunch lineage_x86_64_tablet-cp2a-userdebug   # Android 16: ...-bp4a-userdebug, A
 </tbody>
 </table>
 </div>
-<h3 id="hardware-and-platform">Hardware and platform</h3>
+<h4 id="hardware-and-platform">Hardware and platform</h4>
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -1209,7 +1300,19 @@ lunch lineage_x86_64_tablet-cp2a-userdebug   # Android 16: ...-bp4a-userdebug, A
 </thead>
 <tbody>
 <tr>
-<td>Addon layout and flags</td>
+<td>Public Bass-Core sync + lunch/make</td>
+<td><doc-anchor-trigger to="#bass-core-public">Bass-Core (public)</doc-anchor-trigger> on this page</td>
+</tr>
+<tr>
+<td>Product lines</td>
+<td><a href="../../product-guide/bass-product-family/">Bass Product Family Guide</a></td>
+</tr>
+<tr>
+<td>High-level map</td>
+<td><a href="../bass-high-level-overview/">High Level Overview</a></td>
+</tr>
+<tr>
+<td>Addon layout and flags (Lineout / internal)</td>
 <td><a href="../addon-development/">Addon Development: Bass Lineout</a></td>
 </tr>
 <tr>
@@ -1219,14 +1322,6 @@ lunch lineage_x86_64_tablet-cp2a-userdebug   # Android 16: ...-bp4a-userdebug, A
 <tr>
 <td>Fleet / MDM product overview</td>
 <td><a href="../../features/fleet-management/">Fleet Management</a></td>
-</tr>
-<tr>
-<td>Product lines</td>
-<td><a href="../../product-guide/bass-product-family/">Bass Product Family Guide</a></td>
-</tr>
-<tr>
-<td>High-level map</td>
-<td><a href="../bass-high-level-overview/">High Level Overview</a></td>
 </tr>
 <tr>
 <td>Classic Bass OS build</td>
