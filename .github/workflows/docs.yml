@@ -20,7 +20,8 @@ jobs:
 
       # Pinned to v4.5.3: Retype v4.6.0 crashes during the deploy phase with
       # "Operations that change non-concurrent collections must have exclusive access"
-      # (race in AbstractOutputTracker). Re-evaluate when a fixed release ships.
+      # (race in AbstractOutputTracker). 4.6+ also removes the free 100-page limit;
+      # until a fixed action ships, keep 4.5.3 and trim pages via retype.yml `exclude`.
       - uses: retypeapp/action-build@v4.5.3
 
       - uses: retypeapp/action-github-pages@v4.5.3

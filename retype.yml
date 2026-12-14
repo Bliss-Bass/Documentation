@@ -2,6 +2,21 @@ input: ./
 output: .docs
 url: docs.blisscolabs.dev
 
+# Retype Free on the pinned CI build (action-build@v4.5.3) still enforces a
+# 100-page cap. Exclude deep-dev / generated / duplicate pages from the site
+# so product guides can grow. Files stay in git; they just are not published.
+# Retype 4.6+ drops the free page limit, but 4.6.0 crashes on our GitHub Pages
+# deploy step - stay on 4.5.3 + exclude until a fixed action ships.
+exclude:
+  - CODE_OF_CONDUCT.md
+  - applications/**/AIDL_INTERFACE.md
+  - applications/**/TESTING.md
+  - applications/**/CONFIG_FORMAT.md
+  - applications/EthernetConfig/system_libs/**
+  - applications/SmartDockDFC/MARKETING.md
+  - applications/SmartDockDFC/INPUT_ROUTING_A14.md
+  - Installation/x86_64-v2/_generated_hardware_compat.md
+
 branding:
   logo: /static/Bliss-Bass_logo.png
   title: Bliss Bass
