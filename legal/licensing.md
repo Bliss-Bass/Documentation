@@ -50,7 +50,7 @@ The following documents the open-source licenses used in different parts of Bass
 - [Boringdroid License](https://github.com/boringdroid/boringdroid/blob/master/LICENSE)
 - [Waydroid License](https://github.com/waydroid/docs/blob/master/licensing/licensing.md)
 
-For Bass OS/Bliss OS images, we catalog third-party licenses from the same `NOTICE.xml.gz` data as **Settings → About → Legal information → Third-party licenses**, published per product/build date. See [Third-party / OSS license catalogs](oss-third-party-licenses.md).
+For Bass OS/Bliss OS images, we catalog third-party licenses from the same `NOTICE.xml.gz` data as **Settings → About → Legal information → Third-party licenses**, published per product/build date in [Bliss-Bass/oss-licenses](https://github.com/Bliss-Bass/oss-licenses). See [Third-party / OSS license catalogs](oss-third-party-licenses.md).
 
 ## Device licenses, VMs, and updates
 
