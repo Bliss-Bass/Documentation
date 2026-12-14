@@ -59,6 +59,7 @@ You do **not** need an engineering degree to use most of these guides. Start wit
 ## Configuration
 
 * [Configuration through Command Line Parameters](setup_and_configuration/Configuration-through-Command-Line-Parameters.md)
+* [Codec2 and media overrides](setup_and_configuration/codec2-media-overrides.md)
 * [ADB Client Mode Overrides](setup_and_configuration/adb-client-mode-overrides.md)
 * [Booting into generic builds](setup_and_configuration/booting-into-generic-builds.md)
 * [Booting into lockdown builds](setup_and_configuration/booting-into-lockdown-builds.md)

@@ -1,5 +1,9 @@
 # Debug Mode Guide for Bliss OS/Bass OS
 
+For video decode / scramble / Codec2 store issues, see
+[Codec2 and media overrides](../setup_and_configuration/codec2-media-overrides.md)
+(props, vainfo filter, prefer-ffmpeg, smoke scripts).
+
 Bliss OS/Bass OS provides two debug modes: `DEBUG=1` and `DEBUG=2`. These modes offer different features and troubleshooting steps to help you debug a device that is not booting correctly. 
 
 ## `DEBUG=1`
