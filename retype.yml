@@ -7,6 +7,7 @@ url: docs.blisscolabs.dev
 # so product guides can grow. Files stay in git; they just are not published.
 # Retype 4.6+ drops the free page limit, but 4.6.0 crashes on our GitHub Pages
 # deploy step - stay on 4.5.3 + exclude until a fixed action ships.
+# MkDocs Material migration: deferred - see development/docs-generator-deferred.md
 exclude:
   - CODE_OF_CONDUCT.md
   - applications/**/AIDL_INTERFACE.md
@@ -16,6 +17,7 @@ exclude:
   - applications/SmartDockDFC/MARKETING.md
   - applications/SmartDockDFC/INPUT_ROUTING_A14.md
   - Installation/x86_64-v2/_generated_hardware_compat.md
+  - development/docs-generator-deferred.md
 
 branding:
   logo: /static/Bliss-Bass_logo.png
