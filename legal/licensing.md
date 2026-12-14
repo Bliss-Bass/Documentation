@@ -43,7 +43,12 @@ The following documents the open-source licenses used in different parts of Bass
 
 **Bass: Lineout Core** is built from AOSP / Lineage-class trees: much of the platform is Apache License 2.0; other components use GPL-family licenses (and projects such as Android-Generic may use GPL-2.0). For product use, we do not include proprietary components like Google Apps, Native-Bridge (Houdini or Libndk-translation), or Widevine. Rebranding toolkits and many Bass Addons require additional commercial licensing (see above).
 
-- AOSP Licenses - Bliss OS License - Bliss ROM License - Android-Generic Project License - Boringdroid License -
+- [AOSP Licenses](https://source.android.com/docs/setup/about/licenses)
+- [Bliss OS License](https://github.com/BlissRoms-x86/manifest/blob/arcadia-x86/License)
+- [Bliss ROM License](https://github.com/BlissRoms/platform_manifest/blob/typhoon/LICENSE)
+- [Android-Generic Project License](https://github.com/android-generic/vendor_ag/blob/unified/LICENSE.md)
+- [Boringdroid License](https://github.com/boringdroid/boringdroid/blob/master/LICENSE)
+- [Waydroid License](https://github.com/waydroid/docs/blob/master/licensing/licensing.md)
 
 For Bass OS/Bliss OS source, we do catalog all the repos used and their licenses. You can view that here.
 
