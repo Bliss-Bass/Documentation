@@ -198,18 +198,30 @@ By default, we include a couple audio HAL's to choose from for the OS.
 
 *  `AUDIO_PRIMARY`: This will use the specified HAL (Options: `x86`[default] & `x86_celadon`) 
 
-#### Video Encoders/Decoders:
+#### Video Encoders/Decoders (Bass: Lineout):
 
-By default, BlissOS will use AOSP's codec2 software decoder. We also offer a few various options that allow you to select different video decoders stack options:
+Bass runs **Intel MediaSDK Codec2** (`c2.intel.*`) beside **ffmpeg Codec2**
+(`c2.ffmpeg.*`) on Intel iGPU. Boot defaults, vainfo filtering, ranks, and
+runtime `setprop` knobs are documented here:
 
-*   `CODEC2_LEVEL`: This will set the C2 level (default value is `4`, you can disable codeec2 completely with '0').
-*   `FFMPEG_OMX_CODEC`: This will enable OMX version of FFMPEG codecs (disable codec2 with `CODEC2_LEVEL=0` to use this codecs).
-*   `FFMPEG_CODEC2_PREFER`: This will force Bliss to use codec2 version of FFMPEG codecs by default.
-*   `FFMPEG_HWACCEL_DISABLE`: This will disable hardware accelleration for the FFMPEG codecs.
-*   `FFMPEG_CODEC_LOG`: This will show more log of FFMPEG codecs, enable if you want to debug it
-*   `FFMPEG_CODEC2_DEINTERLACE` & `FFMPEG_CODEC2_DEINTERLACE_VAAPI`: configuring deinterlacing option for FFMPEG codec2, you can find the options in this [commit made by Micheal Goffioul](https://github.com/supremegamers/stagefright-plugins/commit/48e5d4e8c6e577c7f56c1da3aa90897444422d33)
-*   `OMX_NO_YUV420`: This will force the system to not use YUV420 color format on OMX codec (fixes some black or glitchy screens, use it with `CODEC2_LEVEL=0`)
-*   `FFMPEG_CODEC2_DRM`: turn on/off DRM prime handle on ffmpeg codecs, 0 is the default because not any Gralloc supporting it.
+* [Codec2 and media overrides](codec2-media-overrides.md)
+
+Quick GRUB flags (full tables on that page):
+
+*   `PREFER_FFMPEG=1`: rank ffmpeg ahead of Intel (bind-mount prefer XML; keep Intel HAL up).
+*   `INTEL_C2=0|1`: force-disable or force-enable Intel MediaSDK C2 (default: start only on `i915`/`xe`).
+*   `FFMPEG_CODEC2_PIXEL_FORMAT=`: override `debug.ffmpeg-codec2.pixel_format` (Intel default `RGBX_8888`).
+*   `FFMPEG_CODEC2_ENCODER=vaapi|software`: override encoder backend (else vainfo H264 Enc on Intel/AMD).
+*   `FFMPEG_CODEC2_HWCODECS=`: override `debug.ffmpeg-codec2.hwcodecs` (else derived from vainfo VLD).
+*   `FFMPEG_CODEC2_DRM=0|1`: `debug.ffmpeg-codec2.hwaccel.drm`.
+*   `FFMPEG_HWACCEL_DISABLE=1`: soft path (`media.sf.hwaccel=0`, empty hwcodecs, software encoder).
+*   `FFMPEG_CODEC_LOG=1`: verbose ffmpeg logs.
+*   `FFMPEG_CODEC2_DEINTERLACE=` / `FFMPEG_CODEC2_DEINTERLACE_VAAPI=`: deinterlace modes.
+*   `MINIGBM_HWCODEC_MODIFIER=` / `MEDIASDK_DRM_MODIFIER=`: Intel buffer modifier matrix (default `y_tiled` / `from_gralloc`).
+
+##### Legacy BlissOS-only (ignored on Lineout)
+
+*   `CODEC2_LEVEL`, `FFMPEG_OMX_CODEC`, `FFMPEG_CODEC2_PREFER`, `OMX_NO_YUV420`: older BlissOS / OMX paths. Lineout uses Codec2 only; prefer `PREFER_FFMPEG=1` instead of `FFMPEG_CODEC2_PREFER`.
 
 ### Networking:
 *  `BTLINUX_HAL`: Force use of the legacy btlinux HAL for bluetooth (required for legacy devices). **Legacy:** older BlissOS releases only, Bass builds ignore it.
@@ -229,22 +241,12 @@ For use cases where you are dual booting or sharing system resources with multip
   `SET_SDCARDFS_ENABLED`: Same as above (Options: 1, 0)
   `SET_CASEFOLD_ENABLED`: Enables/Disables casefold (Options: 1, 0)
 
-*   `CODEC2_LEVEL`: This will set the C2 level (default value is `4`, you can disable codeec2 completely with '0'). **Legacy:** older BlissOS releases only, Bass builds ignore it.
-*   `FFMPEG_OMX_CODEC`: This will enable OMX version of FFMPEG codecs (disable codec2 with `CODEC2_LEVEL=0` to use this codecs). **Legacy:** Bass builds no longer ship OMX codecs.
-*   `FFMPEG_CODEC2_PREFER`: This will force Bliss to use codec2 version of FFMPEG codecs by default. **Legacy:** older BlissOS releases only, Bass builds ignore it.
-
 ##### USB Mode Functions:
 
-    *   `FFMPEG_CODEC2_DEINTERLACE`: `auto` (default, VA-API deinterlacing for hardware frames, software otherwise), `software`, or `none`
-    *   `FFMPEG_CODEC2_DEINTERLACE_VAAPI`: VA-API deinterlace mode: `default`, `bob`, `weave`, `motion_adaptive`, `motion_compensated`
-*   `OMX_NO_YUV420`: This will force the system to not use YUV420 color format on OMX codec (fixes some black or glitchy screens, use it with `CODEC2_LEVEL=0`). **Legacy:** Bass builds no longer ship OMX codecs.
-
-*   `FFMPEG_CODEC2_PIXEL_FORMAT`: Overrides the pixel format the FFMPEG codec2 decoders output (sets `debug.ffmpeg-codec2.pixel_format`). Options: `RGBX_8888`, `YUV_420`, `RGB_565`. Without it, the format is picked from the GPU: Intel (`i915` and `xe`) uses `RGBX_8888`, AMD on minigbm uses `YUV_420`, virtio / nouveau / radeon use `RGBX_8888`, everything else `RGB_565`.
-    *   If hardware-decoded video shows green or striped frames (seen with Intel Gen12 / Xe GPUs on older builds), boot with `FFMPEG_CODEC2_PIXEL_FORMAT=RGBX_8888`.
-Allows switching default USB/ADB functions via cmdline 
+Allows switching default USB/ADB functions via cmdline.
 
 *   `FORCE_USE_ADB_CLIENT_MODE`: Forces USB into ADB Client mode (0=off, 1=on, 2=USB+TCP insecure ADB, 3=same as 1 plus `adb_enabled` / `adb_wifi_enabled`). Property list and runtime on/off: [ADB Client Mode Overrides](adb-client-mode-overrides.md).
-*   `FORCE_USE_ADB_MASS_STORAGE`: Force enable ADB Mass Storage mode ofver USB (0=off, 1=on)
+*   `FORCE_USE_ADB_MASS_STORAGE`: Force enable ADB Mass Storage mode over USB (0=off, 1=on)
 
 ### Power & Memory:
   `VIRT_WIFI_NAME`: Name of the virtual Wi-Fi network shown to apps (default `wifi_eth`)

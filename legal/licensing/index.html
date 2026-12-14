@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.5.3.850560896599">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.5.3.850589729260">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.5.3">
@@ -37,11 +37,11 @@
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../resources/css/retype.css?v=4.5.3.850560896599" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.5.3.850589729260" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.5.3.850560896599" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.5.3.850589729260" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.5.3" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.5.3.850560896599" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.5.3.850589729260" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -220,7 +220,7 @@
 <li><a href="https://github.com/boringdroid/boringdroid/blob/master/LICENSE">Boringdroid License</a></li>
 <li><a href="https://github.com/waydroid/docs/blob/master/licensing/licensing.md">Waydroid License</a></li>
 </ul>
-<p>For Bass OS/Bliss OS source, we do catalog all the repos used and their licenses. You can view that here.</p>
+<p>For Bass OS/Bliss OS images, we catalog third-party licenses from the same <code translate="no" v-pre>NOTICE.xml.gz</code> data as <strong>Settings → About → Legal information → Third-party licenses</strong>, published per product/build date in <a href="https://github.com/Bliss-Bass/oss-licenses">Bliss-Bass/oss-licenses</a>. See <a href="../oss-third-party-licenses/">Third-party / OSS license catalogs</a>.</p>
 <h2 id="device-licenses-vms-and-updates">Device licenses, VMs, and updates</h2>
 <p>Commercial <strong>per-device</strong> licensing treats each install that can run as its own licensed seat. That includes:</p>
 <ul>
@@ -279,7 +279,7 @@ If your product requires Google Apps, ARM/ARM64 Native-Bridge, or Widevine, due 
 <p><strong>A:</strong> For <strong>Core</strong> components, the open-source licenses that accompany them allow use subject to those licenses (including share-alike obligations where GPL applies). For <strong>Bass Addons</strong> and <strong>toolkit patchsets</strong>, you need either a valid GPLv3 path on dual-licensed components or a commercial agreement; commercial-only addons always need a commercial agreement. If you want to ship a branded Company image, paid addons, or closed changes to dual-licensed materials, contact us for per-device licensing and/or a development / OEM contract.</p>
 <p><strong>Q: Does my company have to release any changes made to the collective source code of Bass OS?</strong></p>
 <p><strong>A:</strong> This all depends on where the changes in the source were made, as many repos in the project retain a different OSS Licenses, there are different requirements per repo. If you are unsure if your company needs to release the source for any of the changes made, please feel free to contact us.</p>
-<p>Another thing to pay attention to is if the tools being used require the end product or alterations to be released. Some Apache 2.0 licensed projects allow for that requirement to be made. Some versions of Android-Generic Project also have similar licensing requirements. We have put together a toolkit to help identify these types of licenses within the source. You can find that here.</p>
+<p>Another thing to pay attention to is if the tools being used require the end product or alterations to be released. Some Apache 2.0 licensed projects allow for that requirement to be made. Some versions of Android-Generic Project also have similar licensing requirements. The Bass / ax86-lite toolkit script <code translate="no" v-pre>vendor/ax86-lite/tools/generate-oss-license-docs.sh</code> builds a markdown catalog from on-device NOTICE data and flags share-alike / source-release pressure; see <a href="../oss-third-party-licenses/">Third-party / OSS license catalogs</a>.</p>
 <p><strong>Q: Do Bass builds work with the Bliss installers for Windows/Linux?</strong></p>
 <p><strong>A:</strong> No, the Bass builds use a new image setup for A/B OTA updates, and that prevents it from working when installed by the legacy Bliss OS/Android-x86 installers.</p>
 <p><strong>Q: Can I still dual-boot with Bass builds?</strong></p>

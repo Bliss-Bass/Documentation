@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.5.3.850560896599">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.5.3.850589729260">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.5.3">
@@ -37,11 +37,11 @@
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../resources/css/retype.css?v=4.5.3.850560896599" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.5.3.850589729260" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.5.3.850560896599" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.5.3.850589729260" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.5.3" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.5.3.850560896599" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.5.3.850589729260" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -340,17 +340,29 @@ See <a href="https://docs.kernel.org/fb/fbcon.html">https://docs.kernel.org/fb/f
 <ul>
 <li><code translate="no" v-pre>AUDIO_PRIMARY</code>: This will use the specified HAL (Options: <code translate="no" v-pre>x86</code>[default] &amp; <code translate="no" v-pre>x86_celadon</code>)</li>
 </ul>
-<h4 id="video-encodersdecoders">Video Encoders/Decoders:</h4>
-<p>By default, BlissOS will use AOSP&#x27;s codec2 software decoder. We also offer a few various options that allow you to select different video decoders stack options:</p>
+<h4 id="video-encodersdecoders-bass-lineout">Video Encoders/Decoders (Bass: Lineout):</h4>
+<p>Bass runs <strong>Intel MediaSDK Codec2</strong> (<code translate="no" v-pre>c2.intel.*</code>) beside <strong>ffmpeg Codec2</strong>
+(<code translate="no" v-pre>c2.ffmpeg.*</code>) on Intel iGPU. Boot defaults, vainfo filtering, ranks, and
+runtime <code translate="no" v-pre>setprop</code> knobs are documented here:</p>
 <ul>
-<li><code translate="no" v-pre>CODEC2_LEVEL</code>: This will set the C2 level (default value is <code translate="no" v-pre>4</code>, you can disable codeec2 completely with &#x27;0&#x27;).</li>
-<li><code translate="no" v-pre>FFMPEG_OMX_CODEC</code>: This will enable OMX version of FFMPEG codecs (disable codec2 with <code translate="no" v-pre>CODEC2_LEVEL=0</code> to use this codecs).</li>
-<li><code translate="no" v-pre>FFMPEG_CODEC2_PREFER</code>: This will force Bliss to use codec2 version of FFMPEG codecs by default.</li>
-<li><code translate="no" v-pre>FFMPEG_HWACCEL_DISABLE</code>: This will disable hardware accelleration for the FFMPEG codecs.</li>
-<li><code translate="no" v-pre>FFMPEG_CODEC_LOG</code>: This will show more log of FFMPEG codecs, enable if you want to debug it</li>
-<li><code translate="no" v-pre>FFMPEG_CODEC2_DEINTERLACE</code> &amp; <code translate="no" v-pre>FFMPEG_CODEC2_DEINTERLACE_VAAPI</code>: configuring deinterlacing option for FFMPEG codec2, you can find the options in this <a href="https://github.com/supremegamers/stagefright-plugins/commit/48e5d4e8c6e577c7f56c1da3aa90897444422d33">commit made by Micheal Goffioul</a></li>
-<li><code translate="no" v-pre>OMX_NO_YUV420</code>: This will force the system to not use YUV420 color format on OMX codec (fixes some black or glitchy screens, use it with <code translate="no" v-pre>CODEC2_LEVEL=0</code>)</li>
-<li><code translate="no" v-pre>FFMPEG_CODEC2_DRM</code>: turn on/off DRM prime handle on ffmpeg codecs, 0 is the default because not any Gralloc supporting it.</li>
+<li><a href="../codec2-media-overrides/">Codec2 and media overrides</a></li>
+</ul>
+<p>Quick GRUB flags (full tables on that page):</p>
+<ul>
+<li><code translate="no" v-pre>PREFER_FFMPEG=1</code>: rank ffmpeg ahead of Intel (bind-mount prefer XML; keep Intel HAL up).</li>
+<li><code translate="no" v-pre>INTEL_C2=0|1</code>: force-disable or force-enable Intel MediaSDK C2 (default: start only on <code translate="no" v-pre>i915</code>/<code translate="no" v-pre>xe</code>).</li>
+<li><code translate="no" v-pre>FFMPEG_CODEC2_PIXEL_FORMAT=</code>: override <code translate="no" v-pre>debug.ffmpeg-codec2.pixel_format</code> (Intel default <code translate="no" v-pre>RGBX_8888</code>).</li>
+<li><code translate="no" v-pre>FFMPEG_CODEC2_ENCODER=vaapi|software</code>: override encoder backend (else vainfo H264 Enc on Intel/AMD).</li>
+<li><code translate="no" v-pre>FFMPEG_CODEC2_HWCODECS=</code>: override <code translate="no" v-pre>debug.ffmpeg-codec2.hwcodecs</code> (else derived from vainfo VLD).</li>
+<li><code translate="no" v-pre>FFMPEG_CODEC2_DRM=0|1</code>: <code translate="no" v-pre>debug.ffmpeg-codec2.hwaccel.drm</code>.</li>
+<li><code translate="no" v-pre>FFMPEG_HWACCEL_DISABLE=1</code>: soft path (<code translate="no" v-pre>media.sf.hwaccel=0</code>, empty hwcodecs, software encoder).</li>
+<li><code translate="no" v-pre>FFMPEG_CODEC_LOG=1</code>: verbose ffmpeg logs.</li>
+<li><code translate="no" v-pre>FFMPEG_CODEC2_DEINTERLACE=</code> / <code translate="no" v-pre>FFMPEG_CODEC2_DEINTERLACE_VAAPI=</code>: deinterlace modes.</li>
+<li><code translate="no" v-pre>MINIGBM_HWCODEC_MODIFIER=</code> / <code translate="no" v-pre>MEDIASDK_DRM_MODIFIER=</code>: Intel buffer modifier matrix (default <code translate="no" v-pre>y_tiled</code> / <code translate="no" v-pre>from_gralloc</code>).</li>
+</ul>
+<h5 id="legacy-blissos-only-ignored-on-lineout">Legacy BlissOS-only (ignored on Lineout)</h5>
+<ul>
+<li><code translate="no" v-pre>CODEC2_LEVEL</code>, <code translate="no" v-pre>FFMPEG_OMX_CODEC</code>, <code translate="no" v-pre>FFMPEG_CODEC2_PREFER</code>, <code translate="no" v-pre>OMX_NO_YUV420</code>: older BlissOS / OMX paths. Lineout uses Codec2 only; prefer <code translate="no" v-pre>PREFER_FFMPEG=1</code> instead of <code translate="no" v-pre>FFMPEG_CODEC2_PREFER</code>.</li>
 </ul>
 <h3 id="networking">Networking:</h3>
 <ul>
@@ -369,26 +381,11 @@ For use cases where you are dual booting or sharing system resources with multip
 <p><code translate="no" v-pre>SDCARDFS_DISABLE=1</code>: Disables the use of SDCardFS in the OS
 <code translate="no" v-pre>SET_SDCARDFS_ENABLED</code>: Same as above (Options: 1, 0)
 <code translate="no" v-pre>SET_CASEFOLD_ENABLED</code>: Enables/Disables casefold (Options: 1, 0)</p>
-<ul>
-<li><code translate="no" v-pre>CODEC2_LEVEL</code>: This will set the C2 level (default value is <code translate="no" v-pre>4</code>, you can disable codeec2 completely with &#x27;0&#x27;). <strong>Legacy:</strong> older BlissOS releases only, Bass builds ignore it.</li>
-<li><code translate="no" v-pre>FFMPEG_OMX_CODEC</code>: This will enable OMX version of FFMPEG codecs (disable codec2 with <code translate="no" v-pre>CODEC2_LEVEL=0</code> to use this codecs). <strong>Legacy:</strong> Bass builds no longer ship OMX codecs.</li>
-<li><code translate="no" v-pre>FFMPEG_CODEC2_PREFER</code>: This will force Bliss to use codec2 version of FFMPEG codecs by default. <strong>Legacy:</strong> older BlissOS releases only, Bass builds ignore it.</li>
-</ul>
 <h5 id="usb-mode-functions">USB Mode Functions:</h5>
-<div class="codeblock-wrapper"><doc-codeblock>
-<pre translate="no" class="language-none"><code v-pre class="language-none">*   `FFMPEG_CODEC2_DEINTERLACE`: `auto` (default, VA-API deinterlacing for hardware frames, software otherwise), `software`, or `none`
-*   `FFMPEG_CODEC2_DEINTERLACE_VAAPI`: VA-API deinterlace mode: `default`, `bob`, `weave`, `motion_adaptive`, `motion_compensated`</code></pre>
-</doc-codeblock></div>
+<p>Allows switching default USB/ADB functions via cmdline.</p>
 <ul>
-<li><code translate="no" v-pre>OMX_NO_YUV420</code>: This will force the system to not use YUV420 color format on OMX codec (fixes some black or glitchy screens, use it with <code translate="no" v-pre>CODEC2_LEVEL=0</code>). <strong>Legacy:</strong> Bass builds no longer ship OMX codecs.</li>
-<li><code translate="no" v-pre>FFMPEG_CODEC2_PIXEL_FORMAT</code>: Overrides the pixel format the FFMPEG codec2 decoders output (sets <code translate="no" v-pre>debug.ffmpeg-codec2.pixel_format</code>). Options: <code translate="no" v-pre>RGBX_8888</code>, <code translate="no" v-pre>YUV_420</code>, <code translate="no" v-pre>RGB_565</code>. Without it, the format is picked from the GPU: Intel (<code translate="no" v-pre>i915</code> and <code translate="no" v-pre>xe</code>) uses <code translate="no" v-pre>RGBX_8888</code>, AMD on minigbm uses <code translate="no" v-pre>YUV_420</code>, virtio / nouveau / radeon use <code translate="no" v-pre>RGBX_8888</code>, everything else <code translate="no" v-pre>RGB_565</code>.
-<ul>
-<li>If hardware-decoded video shows green or striped frames (seen with Intel Gen12 / Xe GPUs on older builds), boot with <code translate="no" v-pre>FFMPEG_CODEC2_PIXEL_FORMAT=RGBX_8888</code>.
-Allows switching default USB/ADB functions via cmdline</li>
-</ul>
-</li>
 <li><code translate="no" v-pre>FORCE_USE_ADB_CLIENT_MODE</code>: Forces USB into ADB Client mode (0=off, 1=on, 2=USB+TCP insecure ADB, 3=same as 1 plus <code translate="no" v-pre>adb_enabled</code> / <code translate="no" v-pre>adb_wifi_enabled</code>). Property list and runtime on/off: <a href="../adb-client-mode-overrides/">ADB Client Mode Overrides</a>.</li>
-<li><code translate="no" v-pre>FORCE_USE_ADB_MASS_STORAGE</code>: Force enable ADB Mass Storage mode ofver USB (0=off, 1=on)</li>
+<li><code translate="no" v-pre>FORCE_USE_ADB_MASS_STORAGE</code>: Force enable ADB Mass Storage mode over USB (0=off, 1=on)</li>
 </ul>
 <h3 id="power--memory">Power &amp; Memory:</h3>
 <p><code translate="no" v-pre>VIRT_WIFI_NAME</code>: Name of the virtual Wi-Fi network shown to apps (default <code translate="no" v-pre>wifi_eth</code>)</p>
@@ -1005,11 +1002,11 @@ Example: <code translate="no" v-pre>SET_TTY_PORT_PERMS=ttyS*,ttyACM*</code></p>
             
                 <nav id="retype-nextprev" class="print:hidden flex mt-14">
                     <div class="w-1/2">
-                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../../setup_and_configuration/booting-into-lockdown-builds/">
+                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../../setup_and_configuration/codec2-media-overrides/">
                             <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
                             <span>
                                 <span class="block text-xs font-normal text-base-text-muted">Previous</span>
-                                <span class="block mt-1">Booting into lockdown builds</span>
+                                <span class="block mt-1">Codec​2 and media overrides</span>
                             </span>
                         </a>
                     </div>

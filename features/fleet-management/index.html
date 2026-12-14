@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.5.3.850560896599">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.5.3.850589729260">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.5.3">
@@ -37,12 +37,12 @@
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../resources/css/retype.css?v=4.5.3.850560896599" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.5.3.850589729260" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.5.3.850560896599" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.5.3.850589729260" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.5.3" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.5.3.850560896599" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.5.3.850560896599" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.5.3.850589729260" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.5.3.850589729260" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -388,7 +388,7 @@ adb shell service call blisspower 1   # reboot
 adb shell service call blisspower 2   # shutdown
 adb shell service call blisspower 3   # sleep</code></pre>
 </doc-codeblock></div>
-<p>Full AIDL: <a href="../../applications/ax86power/aidl_interface/">Ax86 Power AIDL</a>, legacy notes: <a href="../../interfaces/blisspowermanageraidl/power-management-aidl/">Power Management AIDL</a>.</p>
+<p>Full AIDL: <a href="../applications/ax86power/aidl_interface.md">Ax86 Power AIDL</a>, legacy notes: <a href="../../interfaces/blisspowermanageraidl/power-management-aidl/">Power Management AIDL</a>.</p>
 <h3 id="ethernet-config-aidl--service-call">Ethernet Config (AIDL + <code translate="no" v-pre>service call</code>)</h3>
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
@@ -411,7 +411,7 @@ adb shell service call blisspower 3   # sleep</code></pre>
 # Transaction codes and static/DHCP/tether helpers:
 # see Ethernet Config AIDL doc</code></pre>
 </doc-codeblock></div>
-<p>Full AIDL: <a href="../../applications/ethernetconfig/aidl_interface/">Ethernet Config AIDL</a>.</p>
+<p>Full AIDL: <a href="../applications/ethernetconfig/aidl_interface.md">Ethernet Config AIDL</a>.</p>
 <h3 id="button-manager-cmd--aidl">Button Manager (<code translate="no" v-pre>cmd</code> + AIDL)</h3>
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
@@ -439,7 +439,7 @@ adb shell cmd ax86_btnmgr export /sdcard/ax86_btn_manager.conf
 adb shell cmd ax86_btnmgr import /data/misc/ax86_btn_manager.conf --merge
 adb shell cmd ax86_btnmgr reload</code></pre>
 </doc-codeblock></div>
-<p>Full AIDL: <a href="../../applications/ax86buttonmanager/aidl_interface/">Button Manager AIDL</a>.</p>
+<p>Full AIDL: <a href="../applications/ax86buttonmanager/aidl_interface.md">Button Manager AIDL</a>.</p>
 <h3 id="device-policy-dpm">Device policy (<code translate="no" v-pre>dpm</code>)</h3>
 <div id="device-policy-dpm-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">adb shell dpm list-owners
