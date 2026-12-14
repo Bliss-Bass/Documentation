@@ -9,10 +9,10 @@ This page covers two audiences:
 
 | Audience | What you build | How |
 |----------|----------------|-----|
-| **Public / community** | **Bass-Core** (x86 Lineage tree from [los-tv-x86](https://github.com/los-tv-x86)) | `repo` sync of `lineage_bass_android`, then `lunch` + `m` / `make` |
+| **Public / community** | **Bass-Core** (x86 Lineage tree from [los-tv-x86](https://github.com/los-tv-x86)) | Manual `repo init -u .../lineage_bass_android.git`, `repo sync`, then `lunch` + `m` / `make` (no `unfold_*`) |
 | **Internal / licensed** | **Bass: Lineout** product images (`vendor/ax86-lite`, addons, profiles) | Private `unfold_lineage.sh` / `tools/build.sh` toolkit (not published) |
 
-Most people reading this want **Bass-Core**. The [Bass-Core (public)](#bass-core-public) section is the supported path when you do not have the Bass or ax86-lite toolkit. Lineout toolkit steps are under [Internal: Bass Lineout toolkit](#internal-bass-lineout-toolkit) for builders who already have vendor access.
+Most people reading this want **Bass-Core**. That tree has **no** unfold scripts; you init Lineage yourself from `lineage_bass_android`. See [Bass-Core (public)](#bass-core-public). Lineout toolkit steps are under [Internal: Bass Lineout toolkit](#internal-bass-lineout-toolkit) only for builders who already have vendor access.
 
 | | Android 17 | Android 16 | Android 14 |
 |---|---|---|---|
@@ -200,29 +200,36 @@ Never ship images built with `--gamenative-dev-key` / debug-signed GameNative. D
 
 ## Bass-Core (public)
 
-**Bass-Core** is the public x86 Lineage layer: manifest, forks, device tree, and HALs under [los-tv-x86](https://github.com/los-tv-x86). You do **not** need `vendor_ax86-lite`, `unfold_lineage.sh`, or `tools/build.sh` for this path. Those toolkits are private.
+**Bass-Core** is the public x86 Lineage layer: manifest, forks, device tree, and HALs under [los-tv-x86](https://github.com/los-tv-x86).
 
-### Sync the tree
+Bass-Core does **not** ship `unfold_*` scripts, `vendor_ax86-lite`, or `tools/build.sh`. Those belong to the private Lineout / Bass toolkit and are not available with a public clone. To get sources you **manually** `repo init` against the Bass-Core manifest repo ([los-tv-x86/lineage_bass_android](https://github.com/los-tv-x86/lineage_bass_android)), then `repo sync`, then build with `lunch` and `m` / `make` as below.
+
+### Sync the tree (manual `repo init`)
+
+There is no unfold step. Create an empty workspace and point `repo` at `lineage_bass_android`:
 
 ```bash
 mkdir -p ~/bass-core && cd ~/bass-core
 
-# Android 17 (LineageOS 24.0)
+# Android 17 (LineageOS 24.0) - init from the Bass-Core manifest repo
 repo init -u https://github.com/los-tv-x86/lineage_bass_android.git \
   -b lineage-24.0 -m default.xml --git-lfs
 
-# Android 16 (LineageOS 23.2): use -b lineage-23.2 instead
+# Android 16 (LineageOS 23.2):
+# repo init -u https://github.com/los-tv-x86/lineage_bass_android.git \
+#   -b lineage-23.2 -m default.xml --git-lfs
 
 repo sync -c -j$(nproc)
 ```
 
 Tips:
 
+- Do **not** look for `unfold_lineage.sh`, `unfold_bliss.sh`, or similar in Bass-Core; they are not part of this tree.
 - Start with `-j4` if Google / GitHub rate-limit you; raise jobs when the mirror allows.
 - After sync, pull LFS objects if WebView or other LFS projects still show pointer files (`git lfs pull` in those projects).
-- Maintainers sometimes publish a fully pinned `repo manifest -r` snapshot. If you have one, copy it to `.repo/manifests/` and `repo init -m <that.xml> --git-lfs` before sync for a reproducible tree.
+- If someone shares a pinned `repo manifest -r` XML for a release, copy it into `.repo/manifests/` and run `repo init -m <that.xml> --git-lfs` before sync for a reproducible tree. Public Bass-Core does not require that file to build.
 
-Android 14-era public trees used Bliss-Bass manifests (`lineage-21.0`); prefer los-tv-x86 for 23.2 / 24.0.
+Android 14-era public trees used Bliss-Bass manifests (`lineage-21.0`); prefer los-tv-x86 `lineage_bass_android` for 23.2 / 24.0.
 
 ### Build with lunch and make
 
@@ -274,14 +281,15 @@ Images land under `out/target/product/x86_64_tablet/` (or `x86_64_tv/`). Exact I
 
 ### What Bass-Core does not include
 
-Without the private Lineout toolkit you do **not** get:
+Bass-Core does **not** include:
 
-- `vendor/ax86-lite` patch queues (`patches/api-37`, etc.) or addon staging
-- Profile-driven builds (`--profile=...`, SmartDock, BootSight, FOSS caches, ...)
+- Any `unfold_*` helper (no `unfold_lineage.sh`, no `unfold_bliss.sh`)
+- `vendor/ax86-lite`, its patch queues (`patches/api-37`, etc.), or addon staging
+- `tools/build.sh` profiles (`--profile=...`, SmartDock, BootSight, FOSS caches, ...)
 - Aaropa install helpers (`--aaropa-local` / `--aaropa-fetch`)
-- Custom Navotpala / Bass signing keys from `vendor/ax86-lite/build/signing/`
+- Custom Navotpala / Bass signing keys from a private `vendor/ax86-lite/build/signing/` tree
 
-Bass-Core is still a full Lineage x86 tablet (or TV) product you can lunch and flash. Product-line extras and white-label packaging are Lineout / licensed.
+You get a full Lineage x86 tablet (or TV) product you can `repo init`, `lunch`, and flash. Product-line extras and white-label packaging are Lineout / licensed only.
 
 ---
 
