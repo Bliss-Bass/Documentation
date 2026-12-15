@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.5.3.850638779848">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.5.3.850641154596">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.5.3">
@@ -43,12 +43,12 @@
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../resources/css/retype.css?v=4.5.3.850638779848" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.5.3.850641154596" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.5.3.850638779848" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.5.3.850641154596" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.5.3" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.5.3.850638779848" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.5.3.850638779848" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.5.3.850641154596" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.5.3.850641154596" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -398,8 +398,8 @@ sudo apt-get install -y \
 </tr>
 <tr>
 <td><code translate="no" v-pre>rclone</code></td>
-<td>Optional image upload helper</td>
-<td><code translate="no" v-pre>sudo apt-get install -y rclone</code></td>
+<td>Publish ISO / OTA / Updater JSON to Cloudflare R2 (<code translate="no" v-pre>tools/upload_images.sh</code>)</td>
+<td><code translate="no" v-pre>sudo apt-get install -y rclone</code> + R2 remote config (see <doc-anchor-trigger to="#publish-images--ota-rclone--r2---lineout--internal">Publish images / OTA</doc-anchor-trigger>)</td>
 </tr>
 </tbody>
 </table>
@@ -433,6 +433,10 @@ sudo apt-get install -y \
 <tr>
 <td><code translate="no" v-pre>--gamenative</code> default</td>
 <td><code translate="no" v-pre>gh</code> + network to GitHub releases (internal)</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>tools/upload_images.sh</code></td>
+<td><code translate="no" v-pre>rclone</code> in <code translate="no" v-pre>PATH</code> + configured remote (default <code translate="no" v-pre>downloads-navotpala-tech</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -1217,6 +1221,81 @@ git clone -b ax86-lite-los-21.0 &lt;vendor_ax86-lite-url&gt; vendor/ax86-lite</c
 </tbody>
 </table>
 </div>
+<p>With <code translate="no" v-pre>--ota</code> and <code translate="no" v-pre>--ota-uri</code>, the build also writes an <code translate="no" v-pre>ota-upload/</code> tree next to the zip under <code translate="no" v-pre>images/&lt;build&gt;/</code>. Publish that tree with <code translate="no" v-pre>tools/upload_images.sh</code> (next section). Recommended Lineout URI:</p>
+<p><code translate="no" v-pre>https://dl.navotpala.tech/bass-lineout/ota/{channel}/{device}/builds</code></p>
+<p>More updater / channel detail: <code translate="no" v-pre>vendor/ax86-lite/OVERRIDES.md</code> (OTA section).</p>
+<h3 id="publish-images--ota-rclone--r2-lineout--internal">Publish images / OTA (rclone → R2) (Lineout / internal)</h3>
+<blockquote>
+<p><strong>Internal release hosts only.</strong> Public Bass-Core builds do not use this path. Credentials stay on build machines; never commit rclone config or R2 keys into git.</p>
+</blockquote>
+<p>After a successful Lineout image lands under <code translate="no" v-pre>aosp-workspace/images/&lt;build&gt;/</code>, publish the ISO, OTA zip, changelog, and (when present) Updater JSON with:</p>
+<div id="publish-images--ota-rclone--r2-lineout--internal-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash"># From anywhere; resolves aosp-workspace next to vendor_ax86-lite
+vendor/ax86-lite/tools/upload_images.sh
+vendor/ax86-lite/tools/upload_images.sh &lt;build-dir-name&gt;
+vendor/ax86-lite/tools/upload_images.sh --dry-run</code></pre>
+</doc-codeblock></div>
+<p>Defaults (override with flags or env):</p>
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Knob</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rclone dest (<code translate="no" v-pre>AX86_UPLOAD_REMOTE</code> / <code translate="no" v-pre>--remote=</code>)</td>
+<td><code translate="no" v-pre>downloads-navotpala-tech:downloads-navotpala-tech</code></td>
+</tr>
+<tr>
+<td>path under remote (<code translate="no" v-pre>AX86_UPLOAD_PREFIX</code> / <code translate="no" v-pre>--prefix=</code>)</td>
+<td><code translate="no" v-pre>bass-lineout</code></td>
+</tr>
+<tr>
+<td>public origin (<code translate="no" v-pre>AX86_UPLOAD_PUBLIC</code> / <code translate="no" v-pre>--public=</code>)</td>
+<td><code translate="no" v-pre>https://dl.navotpala.tech</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Local</th>
+<th>Remote / public</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>images/&lt;build&gt;/*.iso</code> <code translate="no" v-pre>*.zip</code> <code translate="no" v-pre>&lt;build&gt;.json</code> <code translate="no" v-pre>Changelog-*.txt</code></td>
+<td><code translate="no" v-pre>https://dl.navotpala.tech/bass-lineout/&lt;build&gt;/</code></td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>images/&lt;build&gt;/ota-upload/...</code></td>
+<td>Same relative paths under <code translate="no" v-pre>https://dl.navotpala.tech/</code> (remote root)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code translate="no" v-pre>--skip-build-dir</code> uploads only <code translate="no" v-pre>ota-upload/</code>; <code translate="no" v-pre>--skip-ota-tree</code> uploads only the dated build folder.</p>
+<h4 id="what-it-depends-on">What it depends on</h4>
+<ol>
+<li><strong><code translate="no" v-pre>rclone</code></strong> on the host (<code translate="no" v-pre>sudo apt-get install -y rclone</code>).</li>
+<li><strong>R2 remote config</strong> at <code translate="no" v-pre>~/.config/rclone/rclone.conf</code> with a remote named <strong><code translate="no" v-pre>downloads-navotpala-tech</code></strong> (<code translate="no" v-pre>type = s3</code>, <code translate="no" v-pre>provider = Cloudflare</code>, plus the account endpoint and access keys). New build hosts usually copy that file (or just the one remote section) from an already-working release machine over a private channel — the tree does not ship credentials.</li>
+<li><strong>Network</strong> to the Cloudflare R2 endpoint for that account.</li>
+<li><strong>Local artifacts</strong> under <code translate="no" v-pre>images/&lt;build&gt;/</code> (and <code translate="no" v-pre>ota-upload/</code> when publishing updater feeds). Build with <code translate="no" v-pre>--ota --ota-uri=…</code> so JSON <code translate="no" v-pre>url</code> fields match the public paths rclone writes.</li>
+</ol>
+<p>Verify before the first real upload:</p>
+<div id="what-it-depends-on-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">rclone listremotes
+# expect: downloads-navotpala-tech:
+rclone lsd downloads-navotpala-tech:downloads-navotpala-tech
+vendor/ax86-lite/tools/upload_images.sh --dry-run</code></pre>
+</doc-codeblock></div>
+<p>Manifest helpers used when generating updater JSON: <code translate="no" v-pre>tools/generate_ota_updater_manifest.sh</code> (and the matching <code translate="no" v-pre>.py</code>). Prefer <code translate="no" v-pre>--dry-run</code> until the listed public URLs look right.</p>
 <h4 id="hardware-and-platform">Hardware and platform</h4>
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
@@ -1322,6 +1401,10 @@ git clone -b ax86-lite-los-21.0 &lt;vendor_ax86-lite-url&gt; vendor/ax86-lite</c
 <tr>
 <td>Fleet / MDM product overview</td>
 <td><a href="../../features/fleet-management/">Fleet Management</a></td>
+</tr>
+<tr>
+<td>Publish ISO / OTA to R2 (Lineout / internal)</td>
+<td><doc-anchor-trigger to="#publish-images--ota-rclone--r2---lineout--internal">Publish images / OTA</doc-anchor-trigger> on this page; <code translate="no" v-pre>vendor/ax86-lite/OVERRIDES.md</code></td>
 </tr>
 <tr>
 <td>Classic Bass OS build</td>
