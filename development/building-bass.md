@@ -184,7 +184,7 @@ Never ship images built with `--gamenative-dev-key` / debug-signed GameNative. D
 | `adb` / `fastboot` | Device tests after build | `sudo apt-get install -y adb fastboot` or Android platform-tools |
 | `aapt` | Host APK / Settings-tile checks | From section 1, or Android SDK build-tools |
 | Pillow + ImageMagick | Regenerating initrd boot banners (`tools/generate_boot_banner.py`) | `sudo apt-get install -y imagemagick` and `pip3 install --user pillow` |
-| `rclone` | Optional image upload helper | `sudo apt-get install -y rclone` |
+| `rclone` | Publish ISO / OTA / Updater JSON to Cloudflare R2 (`tools/upload_images.sh`) | `sudo apt-get install -y rclone` + R2 remote config (see [Publish images / OTA](#publish-images--ota-rclone--r2---lineout--internal)) |
 
 ### Dependency check summary
 
@@ -195,6 +195,7 @@ Never ship images built with `--gamenative-dev-key` / debug-signed GameNative. D
 | GameNative guest Vulkan (optional) | `check_guest_graphics_dependencies` (warn only; internal) |
 | `--aaropa-local` | `aaropa-prebuilt.sh --check-deps` then Podman build (internal) |
 | `--gamenative` default | `gh` + network to GitHub releases (internal) |
+| `tools/upload_images.sh` | `rclone` in `PATH` + configured remote (default `downloads-navotpala-tech`) |
 
 ---
 
@@ -582,6 +583,58 @@ On Android 17, feature flags stay switchable at runtime: see [Feature Flags (aco
 | `--ota-channel=NAME` | OTA channel (`ro.bass.ota.channel`); default in the table at the top | all |
 | `--otadebug` | `persist.bass.ota.debug=1` (debugging only) | all |
 
+With `--ota` and `--ota-uri`, the build also writes an `ota-upload/` tree next to the zip under `images/<build>/`. Publish that tree with `tools/upload_images.sh` (next section). Recommended Lineout URI:
+
+`https://dl.navotpala.tech/bass-lineout/ota/{channel}/{device}/builds`
+
+More updater / channel detail: `vendor/ax86-lite/OVERRIDES.md` (OTA section).
+
+### Publish images / OTA (rclone → R2) (Lineout / internal)
+
+> **Internal release hosts only.** Public Bass-Core builds do not use this path. Credentials stay on build machines; never commit rclone config or R2 keys into git.
+
+After a successful Lineout image lands under `aosp-workspace/images/<build>/`, publish the ISO, OTA zip, changelog, and (when present) Updater JSON with:
+
+```bash
+# From anywhere; resolves aosp-workspace next to vendor_ax86-lite
+vendor/ax86-lite/tools/upload_images.sh
+vendor/ax86-lite/tools/upload_images.sh <build-dir-name>
+vendor/ax86-lite/tools/upload_images.sh --dry-run
+```
+
+Defaults (override with flags or env):
+
+| Knob | Default |
+|------|---------|
+| rclone dest (`AX86_UPLOAD_REMOTE` / `--remote=`) | `downloads-navotpala-tech:downloads-navotpala-tech` |
+| path under remote (`AX86_UPLOAD_PREFIX` / `--prefix=`) | `bass-lineout` |
+| public origin (`AX86_UPLOAD_PUBLIC` / `--public=`) | `https://dl.navotpala.tech` |
+
+| Local | Remote / public |
+|-------|-----------------|
+| `images/<build>/*.iso` `*.zip` `<build>.json` `Changelog-*.txt` | `https://dl.navotpala.tech/bass-lineout/<build>/` |
+| `images/<build>/ota-upload/...` | Same relative paths under `https://dl.navotpala.tech/` (remote root) |
+
+`--skip-build-dir` uploads only `ota-upload/`; `--skip-ota-tree` uploads only the dated build folder.
+
+#### What it depends on
+
+1. **`rclone`** on the host (`sudo apt-get install -y rclone`).
+2. **R2 remote config** at `~/.config/rclone/rclone.conf` with a remote named **`downloads-navotpala-tech`** (`type = s3`, `provider = Cloudflare`, plus the account endpoint and access keys). New build hosts usually copy that file (or just the one remote section) from an already-working release machine over a private channel — the tree does not ship credentials.
+3. **Network** to the Cloudflare R2 endpoint for that account.
+4. **Local artifacts** under `images/<build>/` (and `ota-upload/` when publishing updater feeds). Build with `--ota --ota-uri=…` so JSON `url` fields match the public paths rclone writes.
+
+Verify before the first real upload:
+
+```bash
+rclone listremotes
+# expect: downloads-navotpala-tech:
+rclone lsd downloads-navotpala-tech:downloads-navotpala-tech
+vendor/ax86-lite/tools/upload_images.sh --dry-run
+```
+
+Manifest helpers used when generating updater JSON: `tools/generate_ota_updater_manifest.sh` (and the matching `.py`). Prefer `--dry-run` until the listed public URLs look right.
+
 #### Hardware and platform
 
 | Flag | Effect | Available |
@@ -626,6 +679,7 @@ Examples:
 | Addon layout and flags (Lineout / internal) | [Addon Development: Bass Lineout](addon-development.md) |
 | Runtime-switchable feature flags (aconfig) | [Feature Flags (aconfig)](aconfig-flags.md) |
 | Fleet / MDM product overview | [Fleet Management](../features/fleet-management.md) |
+| Publish ISO / OTA to R2 (Lineout / internal) | [Publish images / OTA](#publish-images--ota-rclone--r2---lineout--internal) on this page; `vendor/ax86-lite/OVERRIDES.md` |
 | Classic Bass OS build | [Legacy Bass OS (classic)](#legacy-bass-os-classic-android-12l) below |
 
 ---
