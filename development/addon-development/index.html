@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.5.3.850589729260">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.5.3.850638779848">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.5.3">
@@ -37,12 +37,12 @@
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../resources/css/retype.css?v=4.5.3.850589729260" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.5.3.850638779848" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.5.3.850589729260" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.5.3.850638779848" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.5.3" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.5.3.850589729260" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.5.3.850589729260" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.5.3.850638779848" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.5.3.850638779848" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -463,9 +463,18 @@ tools/sync-vendor-package-symlinks.sh</code></pre>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">manifests/update-addons.sh
 # writes (not committed):
 #   private/manifests/addons-catalog.json   every addon, its remote and commit
-#   private/manifests/addons-private.xml    repo manifest of those checkouts</code></pre>
+#   private/manifests/addons-private.xml    repo manifest of those checkouts
+
+# Pack for another machine (or use the handoff skill script):
+tar -C private -czf ~/Downloads/addons-private-$(date -u +%Y%m%dT%H%M%SZ).tar.gz manifests
+# ~/.cursor/skills/bass-remote-handoff/scripts/package_addons_private.sh --root &lt;project&gt;</code></pre>
 </doc-codeblock></div>
-<p>Copy both files to another checkout&#x27;s <code translate="no" v-pre>private/manifests/</code>. Its unfold then clones those addon repos at those commits.</p>
+<p>On the peer checkout:</p>
+<div id="pinning-addon-versions-for-a-release-code-2" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">tar -xzf ~/Downloads/addons-private-….tar.gz -C private/
+./build/unfold_lineage.sh --profile bass-lineage-24.0-validate   # or the active profile</code></pre>
+</doc-codeblock></div>
+<p>That unpacks into <code translate="no" v-pre>private/manifests/</code>. Unfold clones those addon repos at those commits.</p>
 <h3 id="keeping-addons-out-of-bass-core">Keeping addons out of Bass-Core</h3>
 <p>Bass-Core (the public LineageOS forks, device tree and manifest under <a href="https://github.com/los-tv-x86">los-tv-x86</a>) never contains addon code:</p>
 <ul>
