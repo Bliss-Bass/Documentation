@@ -198,9 +198,20 @@ manifests/update-addons.sh
 # writes (not committed):
 #   private/manifests/addons-catalog.json   every addon, its remote and commit
 #   private/manifests/addons-private.xml    repo manifest of those checkouts
+
+# Pack for another machine (or use the handoff skill script):
+tar -C private -czf ~/Downloads/addons-private-$(date -u +%Y%m%dT%H%M%SZ).tar.gz manifests
+# ~/.cursor/skills/bass-remote-handoff/scripts/package_addons_private.sh --root <project>
 ```
 
-Copy both files to another checkout's `private/manifests/`. Its unfold then clones those addon repos at those commits.
+On the peer checkout:
+
+```bash
+tar -xzf ~/Downloads/addons-private-….tar.gz -C private/
+./build/unfold_lineage.sh --profile bass-lineage-24.0-validate   # or the active profile
+```
+
+That unpacks into `private/manifests/`. Unfold clones those addon repos at those commits.
 
 ### Keeping addons out of Bass-Core
 
