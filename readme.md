@@ -15,6 +15,7 @@ You do **not** need an engineering degree to use most of these guides. Start wit
 | Install Bass on a PC | [Install A13-A16 (Aaropa)](Installation/x86_64-v2/bass_os_aaropa_install_process.md) |
 | Set up kiosk / lockdown | [Booting into lockdown builds](setup_and_configuration/booting-into-lockdown-builds.md) |
 | Manage a fleet (with or without GMS / MDM) | [Fleet Management](features/fleet-management.md) |
+| Browse or install optional apps and shells | [Apps & Features](features/apps-and-features.md) |
 | Learn about the desktop shell | [SmartDock DFC Guide](applications/SmartDockDFC/SALES_GUIDE.md) |
 
 **Tip:** In customer-facing material, use product names such as **Bass: Lineout** and **Bass: Submix** - not internal project codenames.
@@ -64,6 +65,7 @@ You do **not** need an engineering degree to use most of these guides. Start wit
 * [Creating an input-port-addon.xml file](setup_and_configuration/input-port-associations.md)
 * [Using IDC Addon](setup_and_configuration/addon_idc.md)
 * [Bass boot options](setup_and_configuration/bass-boot-options.md)
+* [Apps & Features catalog](features/apps-and-features.md)
 
 ## Troubleshooting
 
@@ -76,6 +78,7 @@ You do **not** need an engineering degree to use most of these guides. Start wit
 * [Fleet Management](features/fleet-management.md)
 * [Lockdown install / uninstall block](features/lockdown-install-block.md)
 * [Updates and OTA](features/updates-and-ota.md)
+* [Apps & Features](features/apps-and-features.md)
 
 ## Applications
 

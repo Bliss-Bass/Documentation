@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.5.3.850641154596">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.5.3.851776952664">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.5.3">
@@ -43,11 +43,11 @@
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../resources/css/retype.css?v=4.5.3.850641154596" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.5.3.851776952664" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.5.3.850641154596" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.5.3.851776952664" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.5.3" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.5.3.850641154596" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.5.3.851776952664" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -180,15 +180,16 @@
 <tbody>
 <tr>
 <td><code translate="no" v-pre>lockdown</code> or <code translate="no" v-pre>kiosk</code></td>
-<td>Kiosk restrictions enabled; auto-start app runs if configured</td>
+<td>Cold start in <strong>Locked (visitor)</strong> session; auto-start runs if configured</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>admin</code> (or empty / unset)</td>
-<td>Admin UI; lock task / auto-start not forced</td>
+<td><strong>Admin (configure)</strong> UI; lock task not forced until the operator locks</td>
 </tr>
 </tbody>
 </table>
 </div>
+<p>Session lock is persisted (<code translate="no" v-pre>kiosk_locked</code>). <strong>Admin</strong> = configure (Settings open freely; Exit locks). <strong>Locked</strong> = visitor (whitelist drawer; Settings and unlock require the maintenance password). Optional <strong>In-launcher navigation</strong> uses a Back stack; by default Back still closes the apps drawer / settings but ignores Back on home while lock-task is pinned.</p>
 <p>GRUB / boot menu entries for kiosk builds set this property. See also <a href="../../setup_and_configuration/booting-into-lockdown-builds/">Booting into lockdown builds</a>.</p>
 <h3 id="lockdown-mode">Lockdown Mode:</h3>
 <figure class="content-center">
@@ -200,7 +201,7 @@
     <img src="images/image16.png" alt="alt_text" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="2160" height="1440" title="image_tooltip" />
     <figcaption class="caption">alt_text</figcaption>
 </figure>
-<p>While in Lockdown mode, you can access the Kiosk Launcher Settings by clicking the Exit button, and inputting the maintenance password set (default is: <strong>123</strong>):</p>
+<p>While locked, tap the <strong>settings</strong> sprocket and enter the maintenance password (default <strong>123</strong>) to open Kiosk Settings. Use <strong>Unlock to Admin</strong> there (or the Exit control + password) to leave visitor mode:</p>
 <figure class="content-center">
     <img src="images/image25.png" alt="alt_text" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="2160" height="1440" title="image_tooltip" />
     <figcaption class="caption">alt_text</figcaption>

@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.5.3.851776952664">
+
+    <!-- See retype.com -->
+    <meta name="generator" content="Retype 4.5.3">
+
+    <!-- Primary Meta Tags -->
+    <title>Apps &amp; Features</title>
+    <meta name="title" content="Apps & Features">
+    <meta name="description" content="Apps & Features is the Bass catalog store. The image ships the store itself. Optional shells, system tools, and user apps can stay off a minimal build and be added later from the catalog.">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://docs.blisscolabs.dev/features/apps-and-features/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://docs.blisscolabs.dev/sitemap.xml">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://docs.blisscolabs.dev/features/apps-and-features/">
+    <meta property="og:title" content="Apps & Features">
+    <meta property="og:description" content="Apps & Features is the Bass catalog store. The image ships the store itself. Optional shells, system tools, and user apps can stay off a minimal build and be added later from the catalog.">
+    <meta property="og:image" content="https://docs.blisscolabs.dev/features/images/apps-and-features/01-experience-compact.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Apps & Features">
+    <meta property="og:site_name" content="Bliss Bass">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://docs.blisscolabs.dev/features/apps-and-features/">
+    <meta name="twitter:title" content="Apps & Features">
+    <meta name="twitter:description" content="Apps & Features is the Bass catalog store. The image ships the store itself. Optional shells, system tools, and user apps can stay off a minimal build and be added later from the catalog.">
+    <meta name="twitter:image" content="https://docs.blisscolabs.dev/features/images/apps-and-features/01-experience-compact.png">
+    <meta name="twitter:image:alt" content="Apps & Features">
+
+    <!-- Alternate Markdown -->
+    <link rel="alternate" type="text/markdown" href="https://docs.blisscolabs.dev/features/apps-and-features.md">
+
+    <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
+
+    <link href="../../resources/css/retype.css?v=4.5.3.851776952664" rel="stylesheet">
+
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.5.3.851776952664" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/retype.js?v=4.5.3" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.5.3.851776952664" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.5.3.851776952664" defer></script>
+</head>
+<body>
+    <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
+    <div class="absolute bottom-0 left-0" style="top: 5rem; right: 50%"></div>
+
+    <header id="retype-header" class="sticky top-0 z-30 flex w-full h-16 bg-header-bg border-b border-header-border md:h-20">
+        <div class="container relative flex items-center justify-between pr-6 grow md:justify-start">
+            <!-- Mobile menu button skeleton -->
+            <button v-cloak class="skeleton retype-mobile-menu-button flex items-center justify-center shrink-0 overflow-hidden dark:text-white focus:outline-hidden rounded-full w-10 h-10 ml-3.5 md:hidden"><svg xmlns="http://www.w3.org/2000/svg" class="mb-px shrink-0" width="24" height="24" viewBox="0 0 24 24" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor"><path d="M2 4h20v2H2zM2 11h20v2H2zM2 18h20v2H2z"></path></g></svg></button>
+            <div v-cloak id="retype-sidebar-left-toggle-button"></div>
+    
+            <!-- Logo -->
+            <div class="flex items-center justify-between h-full py-2 md:w-75">
+                <div class="flex items-center px-2 md:px-6">
+                    <a id="retype-branding-logo" href="https://docs.blisscolabs.dev/" class="flex items-center leading-snug text-2xl">
+                        <span class="w-10 mr-2 grow-0 shrink-0 overflow-hidden">
+                            <img class="max-h-10 md:inline-block" src="../../static/bliss-bass_logo.png" alt="" width="40" height="40">
+                        </span>
+                        <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">Bliss Bass</span>
+                    </a><span id="retype-branding-label" class="inline-flex mt-1 px-2 py-1 ml-4 text-xs font-medium leading-none items-center rounded-md bg-branding-label-bg text-branding-label-text ring-1 ring-branding-label-border ring-inset md:inline-block">Docs</span>
+                </div>
+    
+                <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
+            </div>
+    
+            <div class="flex justify-between md:grow">
+                <!-- Top Nav -->
+                <nav id="retype-header-nav" class="hidden md:flex">
+                    <ul class="flex flex-col mb-4 md:pl-16 md:mb-0 md:flex-row md:items-center">
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="../../">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="block shrink-0 mr-1.5" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <path d="M11.03 2.59a1.501 1.501 0 0 1 1.94 0l7.5 6.363a1.5 1.5 0 0 1 .53 1.144V19.5a1.5 1.5 0 0 1-1.5 1.5h-5.75a.75.75 0 0 1-.75-.75V14h-2v6.25a.75.75 0 0 1-.75.75H4.5A1.5 1.5 0 0 1 3 19.5v-9.403c0-.44.194-.859.53-1.144ZM12 3.734l-7.5 6.363V19.5h5v-6.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v6.25h5v-9.403Z"/>
+                                </svg>
+                                <span>Home</span>
+                            </a>
+                        </li>
+    
+                    </ul>
+                </nav>
+    
+                <div v-cloak class="flex justify-end grow">
+                    <div id="retype-mobile-search-button"></div>
+                    <doc-search-desktop></doc-search-desktop>
+    
+                    <doc-theme-switch class="lg:ml-2"></doc-theme-switch>
+                    <doc-history></doc-history>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div id="retype-container" class="container relative flex bg-white">
+        <!-- Sidebar Skeleton -->
+        <div v-cloak class="fixed flex flex-col shrink-0 duration-300 ease-in-out bg-sidebar-left-bg border-sidebar-left-border sidebar top-20 w-75 border-r h-screen md:sticky transition-transform skeleton">
+        
+            <div class="flex items-center h-16 px-6">
+                <input id="retype-filter-input-mock" class="w-full h-10 pl-8 px-3 py-2 transition-colors duration-200 ease-linear bg-filter-bg border border-filter-border rounded-lg shadow-none md:text-sm hover:border-filter-border-hover focus:outline-hidden focus:border-filter-border-focus placeholder-filter-placeholder" type="text">
+            </div>
+        
+            <div class="pl-6 mt-1 mb-4">
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            </div>
+        
+            <div class="shrink-0 mt-auto bg-transparent dark:border-base-border">
+                <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                    <span class="text-xs whitespace-nowrap">Powered by</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Sidebar component -->
+        <doc-sidebar v-cloak>
+            <template #sidebar-footer>
+                <div class="shrink-0 mt-auto border-t md:bg-transparent md:border-none dark:border-base-border">
+        
+                    <div class="py-3 px-6 md:hidden border-b dark:border-base-border">
+                        <nav>
+                            <ul class="flex flex-wrap justify-center items-center">
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="../../">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="block shrink-0 mr-1.5" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                                            <path d="M11.03 2.59a1.501 1.501 0 0 1 1.94 0l7.5 6.363a1.5 1.5 0 0 1 .53 1.144V19.5a1.5 1.5 0 0 1-1.5 1.5h-5.75a.75.75 0 0 1-.75-.75V14h-2v6.25a.75.75 0 0 1-.75.75H4.5A1.5 1.5 0 0 1 3 19.5v-9.403c0-.44.194-.859.53-1.144ZM12 3.734l-7.5 6.363V19.5h5v-6.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v6.25h5v-9.403Z"/>
+                                        </svg>
+                                        <span>Home</span>
+                                    </a>
+                                </li>
+        
+                            </ul>
+                        </nav>
+                    </div>
+        
+                    <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                        <span class="text-xs whitespace-nowrap">Powered by</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                    </a>
+                </div>
+            </template>
+        </doc-sidebar>
+
+        <div class="grow min-w-0 bg-body-bg">
+            <!-- Render "toolbar" template here on api pages --><!-- Render page content -->
+<div class="flex">
+    <div id="retype-main" class="min-w-0 p-4 grow md:px-16">
+        <main class="relative pb-12 lg:pt-2">
+            <div class="relative retype-markdown" id="retype-content">
+                <!-- Rendered if sidebar right is enabled -->
+                <div id="retype-sidebar-right-toggle"></div>
+                <doc-page-actions></doc-page-actions>
+
+                <!-- Page content  -->
+<h1 id="apps--features">Apps &amp; Features</h1>
+<p><strong>Apps &amp; Features</strong> is the Bass catalog store. The image ships the store itself. Optional shells, system tools, and user apps can stay off a minimal build and be added later from the catalog.</p>
+<p>This page is the public reference for the store screens, the <code translate="no" v-pre>feature_catalog.yaml</code> format, the folders a deployment script or MDM can write, and the install restrictions.</p>
+<p>End-user steps: <a href="../../userguides/apps-and-features/">Apps &amp; Features user guide</a>.</p>
+<h2 id="store-screens">Store screens</h2>
+<p>Open <strong>Apps &amp; Features</strong> from the app grid or from <strong>Settings → System</strong>.</p>
+<h3 id="home-tabs-and-view-modes">Home, tabs, and view modes</h3>
+<p>The home page splits the catalog into <strong>Experience</strong>, <strong>Core</strong>, <strong>Backends</strong>, <strong>Integrated</strong>, and <strong>Apps</strong>. Search filters the current tab. <strong>List</strong>, <strong>Cards</strong>, and <strong>Compact</strong> sit next to search and persist across visits.</p>
+<p>Experience compact view, after scrolling past the featured banner:</p>
+<figure class="content-center">
+    <img src="../images/apps-and-features/01-experience-compact.png" alt="Experience compact" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1400" height="933" />
+    <figcaption class="caption">Experience compact</figcaption>
+</figure>
+<p>Experience list view:</p>
+<figure class="content-center">
+    <img src="../images/apps-and-features/02-experience-list.png" alt="Experience list" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1400" height="933" />
+    <figcaption class="caption">Experience list</figcaption>
+</figure>
+<p>Core cards view. Cards show preview art, title, description, version, and status together:</p>
+<figure class="content-center">
+    <img src="../images/apps-and-features/03-core-cards.png" alt="Core cards" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1400" height="873" />
+    <figcaption class="caption">Core cards</figcaption>
+</figure>
+<p>A second Core cards screen, scrolled:</p>
+<figure class="content-center">
+    <img src="../images/apps-and-features/03b-core-cards-scrolled.png" alt="Core cards scrolled" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1400" height="873" />
+    <figcaption class="caption">Core cards scrolled</figcaption>
+</figure>
+<p>Core compact and list views:</p>
+<figure class="content-center">
+    <img src="../images/apps-and-features/04-core-compact.png" alt="Core compact" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1400" height="933" />
+    <figcaption class="caption">Core compact</figcaption>
+</figure>
+<figure class="content-center">
+    <img src="../images/apps-and-features/04b-core-list.png" alt="Core list" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1400" height="933" />
+    <figcaption class="caption">Core list</figcaption>
+</figure>
+<p>Backends, Integrated, and Apps:</p>
+<figure class="content-center">
+    <img src="../images/apps-and-features/05-backends.png" alt="Backends" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1400" height="933" />
+    <figcaption class="caption">Backends</figcaption>
+</figure>
+<figure class="content-center">
+    <img src="../images/apps-and-features/06-integrated.png" alt="Integrated" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1400" height="933" />
+    <figcaption class="caption">Integrated</figcaption>
+</figure>
+<figure class="content-center">
+    <img src="../images/apps-and-features/07-apps.png" alt="Apps" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1400" height="933" />
+    <figcaption class="caption">Apps</figcaption>
+</figure>
+<p>Apps in cards view:</p>
+<figure class="content-center">
+    <img src="../images/apps-and-features/07b-apps-cards.png" alt="Apps cards" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1400" height="933" />
+    <figcaption class="caption">Apps cards</figcaption>
+</figure>
+<p>Search filters the current tab:</p>
+<figure class="content-center">
+    <img src="../images/apps-and-features/08-search.png" alt="Search" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1400" height="933" />
+    <figcaption class="caption">Search</figcaption>
+</figure>
+<h3 id="details-updates-and-settings">Details, Updates, and Settings</h3>
+<p>A listing page shows screenshots, status, and the actions that package allows.</p>
+<figure class="content-center">
+    <img src="../images/apps-and-features/09-app-details.png" alt="User app details" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1400" height="933" />
+    <figcaption class="caption">User app details</figcaption>
+</figure>
+<figure class="content-center">
+    <img src="../images/apps-and-features/10-experience-details.png" alt="Experience details" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1400" height="933" />
+    <figcaption class="caption">Experience details</figcaption>
+</figure>
+<figure class="content-center">
+    <img src="../images/apps-and-features/11-core-details.png" alt="Core details" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1400" height="933" />
+    <figcaption class="caption">Core details</figcaption>
+</figure>
+<figure class="content-center">
+    <img src="../images/apps-and-features/12-backend-details.png" alt="Backend details" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1400" height="933" />
+    <figcaption class="caption">Backend details</figcaption>
+</figure>
+<p>Installing an experience does <strong>not</strong> switch the active shell. Use <strong>Use</strong>, or the Experience tab picker, when you want that shell to become HOME.</p>
+<p><strong>Updates</strong> lists catalog packages whose <code translate="no" v-pre>version_code</code> is newer than the installed copy.</p>
+<figure class="content-center">
+    <img src="../images/apps-and-features/13-updates.png" alt="Updates" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1400" height="933" />
+    <figcaption class="caption">Updates</figcaption>
+</figure>
+<p><strong>Settings</strong> holds auto-update switches and the local catalog path, if one was found.</p>
+<figure class="content-center">
+    <img src="../images/apps-and-features/14-settings.png" alt="Settings" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1400" height="933" />
+    <figcaption class="caption">Settings</figcaption>
+</figure>
+<h2 id="how-the-catalog-is-loaded">How the catalog is loaded</h2>
+<p>Each image is baked with a feature channel token. At runtime the store reads that channel and downloads:</p>
+<div id="how-the-catalog-is-loaded-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">https://features.examplecorp.com/{channel}/feature_catalog.yaml</code></pre>
+</doc-codeblock></div>
+<p><code translate="no" v-pre>{channel}</code> is a short token of letters, digits, <code translate="no" v-pre>.</code>, <code translate="no" v-pre>_</code>, or <code translate="no" v-pre>-</code>.</p>
+<p>The same host also serves the signed artifacts named in the YAML. The store does not resign packages on the device.</p>
+<p>Official images and custom client images use different channel tokens and different signed package sets. A device loads the channel baked into that image. A local catalog can add extra user apps on top of that channel.</p>
+<p>The catalog host and channel for a given product are assigned with the image. Do not hard-code a public download URL into MDM scripts; push a local catalog or use the channel that shipped with that build.</p>
+<h2 id="feature_catalogyaml"><code translate="no" v-pre>feature_catalog.yaml</code></h2>
+<p>The document is a channel name plus a package list:</p>
+<div id="feature_catalogyaml-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-yaml"><code v-pre class="language-yaml">channel: examplecorp
+packages:
+  - package_name: com.example.notes
+    name: Example Notes
+    version_code: 12
+    version_name: &quot;1.2&quot;
+    category: app
+    delivery: apk
+    summary: Notes app for this fleet
+    description: Installs as a normal user app.
+    changelog: First fleet drop.
+    apk_file: com.example.notes_12.apk
+    icon: icon.png
+    size: 1843200
+    screenshot_objects:
+      - name: Home
+        file: screenshot-home.png</code></pre>
+</doc-codeblock></div>
+<p>A top-level package list is also accepted. Relative <code translate="no" v-pre>apk_file</code>, <code translate="no" v-pre>icon</code>, and screenshot paths resolve against the directory that holds the YAML. Absolute device paths and <code translate="no" v-pre>file:</code> URIs are also accepted for a local catalog.</p>
+<h3 id="fields">Fields</h3>
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Field</th>
+<th>Values / type</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>package_name</code></td>
+<td>Android package id</td>
+<td>required</td>
+<td>Merge key. A local listing replaces a remote listing with the same id.</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>name</code></td>
+<td>string</td>
+<td>required</td>
+<td>Store title</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>version_code</code></td>
+<td>integer</td>
+<td><code translate="no" v-pre>1</code></td>
+<td>Compared with the installed package</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>version_name</code></td>
+<td>string</td>
+<td><code translate="no" v-pre>version_code</code></td>
+<td>Shown in the store</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>category</code></td>
+<td><code translate="no" v-pre>app</code> | <code translate="no" v-pre>addon</code> | <code translate="no" v-pre>experience</code> | <code translate="no" v-pre>core</code> | <code translate="no" v-pre>backend</code> | <code translate="no" v-pre>integrated</code></td>
+<td><code translate="no" v-pre>app</code></td>
+<td>Chooses the home tab. Legacy <code translate="no" v-pre>addon</code> appears under Core.</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>delivery</code></td>
+<td><code translate="no" v-pre>apk</code> | <code translate="no" v-pre>zip</code> | <code translate="no" v-pre>apex</code></td>
+<td><code translate="no" v-pre>apk</code> for apps, <code translate="no" v-pre>zip</code> for addons</td>
+<td>User apps use <code translate="no" v-pre>apk</code>. Privileged or extra-bearing packages use <code translate="no" v-pre>zip</code>.</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>summary</code></td>
+<td>string</td>
+<td>empty</td>
+<td>Card and list subtitle</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>description</code></td>
+<td>string</td>
+<td>empty</td>
+<td>Details page body</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>changelog</code></td>
+<td>string</td>
+<td>empty</td>
+<td>What&#x27;s new</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>apk_file</code></td>
+<td>path or URL</td>
+<td>derived from package and version</td>
+<td>APK or zip artifact</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>icon</code></td>
+<td>path or URL</td>
+<td>empty</td>
+<td>Listing icon</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>size</code></td>
+<td>bytes</td>
+<td><code translate="no" v-pre>0</code></td>
+<td>Shown on details</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>screenshot_objects</code></td>
+<td>list of <code translate="no" v-pre>{name, file}</code></td>
+<td><code translate="no" v-pre>[]</code></td>
+<td>At most six images</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>supported_abi_list</code></td>
+<td>ABI objects</td>
+<td>empty</td>
+<td>Optional ABI filter</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>depends_on</code></td>
+<td>package name list</td>
+<td><code translate="no" v-pre>[]</code></td>
+<td>Store installs missing dependencies first</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>image_hooks</code></td>
+<td>string list</td>
+<td><code translate="no" v-pre>[]</code></td>
+<td>Image-side pieces this listing expects to already exist</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>home_activity</code></td>
+<td>component string</td>
+<td>empty</td>
+<td>Experience HOME</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>settings_activity</code></td>
+<td>component string</td>
+<td>empty</td>
+<td>Integrated Settings entry</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>privileged</code></td>
+<td>boolean</td>
+<td><code translate="no" v-pre>false</code></td>
+<td>Zip installs a priv-app</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>partition</code></td>
+<td><code translate="no" v-pre>system</code> | <code translate="no" v-pre>system_ext</code> | <code translate="no" v-pre>product</code></td>
+<td>empty</td>
+<td>Priv-app partition</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>reboot</code></td>
+<td>boolean</td>
+<td><code translate="no" v-pre>false</code></td>
+<td>Ask for a reboot after install</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>conflicts_with</code></td>
+<td>package name list</td>
+<td><code translate="no" v-pre>[]</code></td>
+<td>Store asks to remove the other package first</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>image_default</code></td>
+<td>boolean</td>
+<td><code translate="no" v-pre>false</code></td>
+<td>Hint only. The device decides from the installed package.</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>channel</code></td>
+<td>token</td>
+<td>image channel</td>
+<td>Informational</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>options</code></td>
+<td>backend install choices</td>
+<td><code translate="no" v-pre>[]</code></td>
+<td>Used only by backend listings that need a choice before install</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Updates compare catalog <code translate="no" v-pre>version_code</code> with the installed package. The same version is not offered again.</p>
+<h2 id="official-channel-vs-local-overlay">Official channel vs local overlay</h2>
+<p>The image channel is the source of truth for shells, privileged apps, and anything signed with product keys.</p>
+<p>A device may also overlay a <strong>local</strong> <code translate="no" v-pre>feature_catalog.yaml</code>. Local packages merge onto the channel catalog. The first readable file wins, in this order:</p>
+<ol>
+<li>
+<p>App files, readable without shared-storage access<br />
+<code translate="no" v-pre>/storage/emulated/0/Android/data/com.bliss.systemappsupdater/files/bass-catalog/feature_catalog.yaml</code></p>
+</li>
+<li>
+<p>Shared drop folders<br />
+<code translate="no" v-pre>/sdcard/bass/feature_catalog.yaml</code><br />
+<code translate="no" v-pre>/sdcard/Download/bass/feature_catalog.yaml</code><br />
+<code translate="no" v-pre>/sdcard/Documents/bass/feature_catalog.yaml</code></p>
+</li>
+<li>
+<p>App-private files, for adb root or a privileged MDM<br />
+<code translate="no" v-pre>/data/user/0/com.bliss.systemappsupdater/files/bass-catalog/feature_catalog.yaml</code></p>
+</li>
+<li>
+<p>Image or root-deployed defaults<br />
+<code translate="no" v-pre>/system_ext/etc/system_apps_store/local/feature_catalog.yaml</code><br />
+<code translate="no" v-pre>/system/etc/system_apps_store/local/feature_catalog.yaml</code></p>
+</li>
+<li>
+<p>Temporary adb staging, searched last<br />
+<code translate="no" v-pre>/data/local/tmp/bass-catalog/feature_catalog.yaml</code></p>
+</li>
+</ol>
+<p><code translate="no" v-pre>/sdcard/...</code> and <code translate="no" v-pre>/storage/emulated/0/...</code> are the same shared storage. Shared folders need storage access. The app-files folder is the reliable MDM / adb drop that the store can always read.</p>
+<p>Open Apps &amp; Features → <strong>Settings</strong> to confirm which local file the store found.</p>
+<h2 id="deployment-scripts">Deployment scripts</h2>
+<p>Put <code translate="no" v-pre>feature_catalog.yaml</code> and every relative artifact in one folder, then copy that folder to a drop path. Make the files world-readable.</p>
+<h3 id="adb-app-files-folder">adb, app-files folder</h3>
+<p>This path does not need a remount and does not need shared-storage access:</p>
+<div id="adb-app-files-folder-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">DEVICE=192.168.1.50:5555
+SRC=./bass-catalog
+DEST=/storage/emulated/0/Android/data/com.bliss.systemappsupdater/files/bass-catalog
+
+adb -s &quot;$DEVICE&quot; shell &quot;mkdir -p '$DEST'&quot;
+adb -s &quot;$DEVICE&quot; push &quot;$SRC/.&quot; &quot;$DEST/&quot;
+adb -s &quot;$DEVICE&quot; shell &quot;chmod 644 '$DEST'/*&quot;</code></pre>
+</doc-codeblock></div>
+<p>Restart Apps &amp; Features, or reopen it, then check <strong>Settings</strong> for the local catalog path.</p>
+<h3 id="adb-shared-sdcardbass">adb, shared <code translate="no" v-pre>/sdcard/bass</code></h3>
+<div id="adb-shared-sdcardbass-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">DEVICE=192.168.1.50:5555
+SRC=./bass-catalog
+
+adb -s &quot;$DEVICE&quot; shell &quot;mkdir -p /sdcard/bass&quot;
+adb -s &quot;$DEVICE&quot; push &quot;$SRC/.&quot; /sdcard/bass/
+adb -s &quot;$DEVICE&quot; shell &quot;chmod 755 /sdcard/bass; chmod 644 /sdcard/bass/*&quot;</code></pre>
+</doc-codeblock></div>
+<p>If Settings still says the local catalog is missing, the store cannot read shared storage on that image. Use the app-files folder instead.</p>
+<h3 id="mdm-file-push">MDM file push</h3>
+<p>Have the MDM write the same layout:</p>
+<div id="mdm-file-push-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/storage/emulated/0/Android/data/com.bliss.systemappsupdater/files/bass-catalog/feature_catalog.yaml
+/storage/emulated/0/Android/data/com.bliss.systemappsupdater/files/bass-catalog/com.example.notes_12.apk
+/storage/emulated/0/Android/data/com.bliss.systemappsupdater/files/bass-catalog/icon.png</code></pre>
+</doc-codeblock></div>
+<p>or, when the MDM can write shared storage the store can read:</p>
+<div id="mdm-file-push-code-2" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">/sdcard/bass/feature_catalog.yaml
+/sdcard/bass/com.example.notes_12.apk</code></pre>
+</doc-codeblock></div>
+<p>Keep artifact names identical to <code translate="no" v-pre>apk_file</code> / <code translate="no" v-pre>icon</code> / screenshot <code translate="no" v-pre>file</code> values. After the push, the next catalog refresh merges the local user apps onto the image channel.</p>
+<h3 id="temporary-lab-staging">Temporary lab staging</h3>
+<p><code translate="no" v-pre>/data/local/tmp/bass-catalog/</code> still works for a short adb session. Prefer a persistent folder for fleet use. Temporary staging is searched last, so a later persistent drop replaces it.</p>
+<h2 id="restrictions">Restrictions</h2>
+<p>Local catalogs and customer deployment scripts are limited to <strong>user apps</strong>.</p>
+<p>Allowed in a local catalog:</p>
+<ul>
+<li><code translate="no" v-pre>category: app</code></li>
+<li><code translate="no" v-pre>delivery: apk</code></li>
+<li><code translate="no" v-pre>privileged</code> omitted or <code translate="no" v-pre>false</code></li>
+<li>a normal APK signed with the publisher&#x27;s own app key</li>
+<li>optional icon and screenshots next to the YAML</li>
+</ul>
+<p>Not allowed in a local catalog:</p>
+<ul>
+<li>experience shells</li>
+<li>privileged / system apps</li>
+<li><code translate="no" v-pre>delivery: zip</code> priv-app bundles</li>
+<li>backends or other packages that must land under <code translate="no" v-pre>/system</code>, <code translate="no" v-pre>/system_ext</code>, or <code translate="no" v-pre>/product</code></li>
+<li>packages that need platform, shared, or media signatures</li>
+</ul>
+<p>Those packages ship only on a feature channel for a <strong>custom build</strong>. That path requires a custom build agreement and access to the <strong>custom product keys</strong> issued for that client. Those keys sign the client&#x27;s system apps. They are not published with the catalog, and they are not given out for retail or unmanaged images.</p>
+<p>A local YAML cannot grant platform signatures, remount privileges, or a different product channel. If a listing needs those, it belongs on the custom client channel, signed with that client&#x27;s product keys, not in an MDM drop folder.</p>
+<p>Image-default packages stay non-removable. Apps &amp; Features itself cannot be disabled or uninstalled.</p>
+<h2 id="signing-and-hosting">Signing and hosting</h2>
+<ul>
+<li>User-app APKs in a local catalog keep the publisher&#x27;s app signature.</li>
+<li>System packages on a custom client channel are signed with that client&#x27;s product keys before they are published.</li>
+<li>Private product keys stay on the build side. Do not upload them to the catalog host, MDM, or device storage.</li>
+<li>Publish one signed set per channel: <code translate="no" v-pre>{channel}/feature_catalog.yaml</code> plus <code translate="no" v-pre>{channel}/{package_name}/{package_name}_{version_code}.apk</code> or <code translate="no" v-pre>.zip</code>.</li>
+</ul>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="../../userguides/apps-and-features/">Apps &amp; Features user guide</a></li>
+<li><a href="../fleet-management/">Fleet Management</a></li>
+<li><a href="../updates-and-ota/">Updates and OTA</a></li>
+</ul>
+
+                
+                <!-- Required only on API pages -->
+                <doc-toolbar-member-filter-no-results></doc-toolbar-member-filter-no-results>
+            </div>
+            <footer id="retype-content-footer" class="clear-both">
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mt-14">
+                    <a id="retype-edit-this-page" class="my-2.5 inline-flex items-center text-sm whitespace-nowrap text-body-link font-body-link hover:text-body-link-hover hover:underline" href="https://github.com/Bliss-Bass/Documentation/blob/main/features/apps-and-features.md" target="_blank" rel="noopener">
+                        <svg class="mr-1.5" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M20 12c-.55 0-1 .45-1 1v7c0 .55-.45 1-1 1H4c-.55 0-1-.45-1-1V6c0-.55.45-1 1-1h7c.55 0 1-.45 1-1s-.45-1-1-1H4C2.35 3 1 4.35 1 6v14c0 1.65 1.35 3 3 3h14c1.65 0 3-1.35 3-3v-7c0-.55-.45-1-1-1z" /><path d="M22.21 1.79c-1.18-1.18-3.24-1.18-4.41 0l-9.5 9.5c-.13.13-.22.29-.26.46l-1 4c-.08.34.01.7.26.95.18.2.44.3.7.3.08 0 .16-.01.24-.03l4-1c.18-.04.34-.13.46-.26l9.5-9.5c1.22-1.22 1.22-3.2.01-4.42zm-1.42 3l-9.3 9.3-2.11.53.53-2.11 9.3-9.3c.42-.42 1.16-.42 1.59 0 .43.43.43 1.15-.01 1.58z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                        <span>Edit on GitHub</span>
+                    </a>
+                </div>
+            
+                <nav id="retype-nextprev" class="print:hidden flex mt-14">
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../../features/admin-restriction/">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                            <span>
+                                <span class="block text-xs font-normal text-base-text-muted">Previous</span>
+                                <span class="block mt-1">Admin Restriction</span>
+                            </span>
+                        </a>
+                    </div>
+            
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../features/fleet-management/">
+                            <span>
+                                <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
+                                <span class="block mt-1">Fleet Management</span>
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                        </a>
+                    </div>
+                </nav>
+            </footer>
+        </main>
+
+        <div id="retype-page-footer" class="print:border-none border-t border-base-border pt-6 mb-8">
+            <footer class="flex flex-wrap items-center justify-between print:justify-center">
+                <div id="retype-footer-links" class="print:hidden">
+                    <ul class="flex flex-wrap items-center text-sm">
+                        <li>
+                            <a class="block mr-4 py-2 text-sm whitespace-nowrap transition-colors duration-200 ease-linear text-footer-link hover:text-footer-link-hover md:mb-0" href="https://bliss-bass.blisscolabs.dev">A Bliss Co-Labs Project</a>
+                        </li>
+                    </ul>
+                </div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2013-2026 – <a href="https://blisscolabs.dev">Bliss Co-Labs</a> – All rights reserved</p></div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Rendered if sidebar right is enabled -->
+    <!-- Sidebar right skeleton-->
+    <div v-cloak class="fixed top-0 bottom-0 right-0 translate-x-full bg-sidebar-right-bg border-sidebar-right-border lg:sticky lg:border-l lg:shrink-0 lg:pt-6 lg:translate-x-0 sm:w-1/2 lg:w-64 lg:z-0 md:w-104 sidebar-right skeleton">
+        <div class="pl-5">
+            <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+        </div>
+    </div>
+
+    <!-- User should be able to hide sidebar right -->
+    <doc-sidebar-right v-cloak></doc-sidebar-right>
+</div>
+
+        </div>
+    </div>
+
+    <doc-search-mobile></doc-search-mobile>
+    <doc-back-to-top></doc-back-to-top>
+</div>
+
+
+    <div id="retype-overlay-target"></div>
+
+        <script data-cfasync="false">window.__DOCS__ = { "title": "Apps & Features", level: 2, icon: "file", hasPrism: true, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/features/apps-and-features.md" }</script>
+</body>
+</html>

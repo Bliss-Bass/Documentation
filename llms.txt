@@ -29,6 +29,7 @@
 
 ## Getting started
 
+- [Apps & Features](https://docs.blisscolabs.dev/userguides/apps-and-features.md): Android 16 Lineout. Screenshots and steps on these pages were taken on Bass: Lineout (Lineage 23.2 / Android 16). On Android 14 (Lineage 21.0) the same tools can look different, sit in a different Settings place, or be missing from that image entirely.
 - [Ax86 Power](https://docs.blisscolabs.dev/userguides/ax86-power.md): Android 16 Lineout. Screenshots and steps on these pages were taken on Bass: Lineout (Lineage 23.2 / Android 16). On Android 14 (Lineage 21.0) the same tools can look different, sit in a different Settings place, or be missing from that image entirely.
 - [Ax86Docs (this help app)](https://docs.blisscolabs.dev/userguides/ax86-docs.md): Android 16 Lineout. Screenshots and steps on these pages were taken on Bass: Lineout (Lineage 23.2 / Android 16). On Android 14 (Lineage 21.0) the same tools can look different, sit in a different Settings place, or be missing from that image entirely.
 - [Bass Audio](https://docs.blisscolabs.dev/userguides/bass-audio.md): Android 16 Lineout. Screenshots and steps on these pages were taken on Bass: Lineout (Lineage 23.2 / Android 16). On Android 14 (Lineage 21.0) the same tools can look different, sit in a different Settings place, or be missing from that image entirely.
@@ -94,6 +95,7 @@
 ## Features
 
 - [Admin Restriction](https://docs.blisscolabs.dev/features/admin-restriction.md): Some Bass Lockdown builds come with a password restricted Admin mode. We use a grub flag to pass the password through to the system, which then creates a sha256 hash of that string and compares it against the hash saved within the system.
+- [Apps & Features](https://docs.blisscolabs.dev/features/apps-and-features.md): Apps & Features is the Bass catalog store. The image ships the store itself. Optional shells, system tools, and user apps can stay off a minimal build and be added later from the catalog.
 - [Fleet Management](https://docs.blisscolabs.dev/features/fleet-management.md): In plain English: Bass can run as a managed Android fleet without Google Mobile Services (GMS), Google accounts, or Google's Android Enterprise cloud. Images support two management styles: Bass's own fleet / licensing backend (BootSight Device Status), or a third-party MDM you already use.
 - [Internet Restriction (DNS)](https://docs.blisscolabs.dev/features/dns-internet-restriction.md): In some cases, the system is equipped with an internet restriction method that is active while the device is in Lockdown mode.
 - [Lockdown install / uninstall block](https://docs.blisscolabs.dev/features/lockdown-install-block.md): Blocks package install and uninstall while the device is booted in lockdown mode. Enable with --ldinstall on Lineout builds.

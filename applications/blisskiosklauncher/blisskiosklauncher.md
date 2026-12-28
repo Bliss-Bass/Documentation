@@ -6,8 +6,10 @@ Boot mode is controlled by the kernel/cmdline property **`ro.boot.bliss.bootmode
 
 | Value | Behavior |
 |-------|----------|
-| `lockdown` or `kiosk` | Kiosk restrictions enabled; auto-start app runs if configured |
-| `admin` (or empty / unset) | Admin UI; lock task / auto-start not forced |
+| `lockdown` or `kiosk` | Cold start in **Locked (visitor)** session; auto-start runs if configured |
+| `admin` (or empty / unset) | **Admin (configure)** UI; lock task not forced until the operator locks |
+
+Session lock is persisted (`kiosk_locked`). **Admin** = configure (Settings open freely; Exit locks). **Locked** = visitor (whitelist drawer; Settings and unlock require the maintenance password). Optional **In-launcher navigation** uses a Back stack; by default Back still closes the apps drawer / settings but ignores Back on home while lock-task is pinned.
 
 GRUB / boot menu entries for kiosk builds set this property. See also [Booting into lockdown builds](../../setup_and_configuration/booting-into-lockdown-builds.md).
 
@@ -19,7 +21,7 @@ In Lockdown mode, navigation bar, gesture handle and status bar are all disabled
 
 ![alt_text](images/image16.png "image_tooltip")
 
-While in Lockdown mode, you can access the Kiosk Launcher Settings by clicking the Exit button, and inputting the maintenance password set (default is: **123**):
+While locked, tap the **settings** sprocket and enter the maintenance password (default **123**) to open Kiosk Settings. Use **Unlock to Admin** there (or the Exit control + password) to leave visitor mode:
 
 ![alt_text](images/image25.png "image_tooltip")
 

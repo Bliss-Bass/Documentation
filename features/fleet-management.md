@@ -203,4 +203,5 @@ Use the component names required by your DPC or by the Bass components on your i
 | Kiosk boot flow | [Booting into lockdown builds](../setup_and_configuration/booting-into-lockdown-builds.md) |
 | Restricted Launcher | [Bliss Restricted Launcher](../applications/BlissRestrictedLauncher/BlissRestrictedLauncher.md) |
 | Updates | [Updates and OTA](updates-and-ota.md) |
+| Optional apps and local catalogs | [Apps & Features](apps-and-features.md) |
 | High-level platform map | [High Level Overview](../development/bass-high-level-overview.md) |
