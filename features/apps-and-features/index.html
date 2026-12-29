@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.5.3.851857011959">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.5.3.851859166330">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.5.3">
@@ -43,12 +43,12 @@
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../resources/css/retype.css?v=4.5.3.851857011959" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.5.3.851859166330" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.5.3.851857011959" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.5.3.851859166330" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.5.3" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.5.3.851857011959" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.5.3.851857011959" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.5.3.851859166330" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.5.3.851859166330" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -272,7 +272,38 @@
 </doc-codeblock></div>
 <p><code translate="no" v-pre>{channel}</code> is a short token of letters, digits, <code translate="no" v-pre>.</code>, <code translate="no" v-pre>_</code>, or <code translate="no" v-pre>-</code>.</p>
 <p>The same host also serves the signed artifacts named in the YAML. The store does not resign packages on the device.</p>
-<p>Official images and custom client images use different channel tokens and different signed package sets. A device loads the channel baked into that image. A local catalog can add extra user apps on top of that channel.</p>
+<p>Official images and custom client images use different channel tokens and different signed package sets. A device loads the channel baked into that image. An image can also bake extra channel tokens; the store merges those catalogs onto the primary channel. Official retail already includes the MDM helper listings. A local catalog can add extra user apps on top of that channel.</p>
+<h3 id="client-and-vendor-apps-channels">Client and vendor apps channels</h3>
+<p>When a client or vendor asks Bass to manage their store apps, those packages are published on a dedicated apps channel. Example token: <code translate="no" v-pre>client001_apps</code>.</p>
+<p>The signed catalog and artifacts live at:</p>
+<div id="client-and-vendor-apps-channels-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">https://dl.navotpala.tech/client001_apps/feature_catalog.yaml
+https://dl.navotpala.tech/client001_apps/{package_name}/{package_name}_{version_code}.apk
+https://dl.navotpala.tech/client001_apps/{package_name}/{package_name}_{version_code}.zip</code></pre>
+</doc-codeblock></div>
+<p>A custom client image can bake that channel in either of these ways:</p>
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Image default</th>
+<th>What the store loads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary channel <code translate="no" v-pre>client001_apps</code></td>
+<td>Only the client apps catalog</td>
+</tr>
+<tr>
+<td>Primary channel <code translate="no" v-pre>bass_retail</code>, extra channel <code translate="no" v-pre>client001_apps</code></td>
+<td>Official retail listings, then the client apps catalog merged on top</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A later extra listing with the same <code translate="no" v-pre>package_name</code> replaces the primary listing. The channel token is baked into the image at build time. Devices do not switch store channels from Settings.</p>
+<p>Pre-baking a primary or extra store channel as the image default requires a <strong>custom build service agreement</strong>. That agreement covers the managed catalog, the signed package set, and the custom product keys used for that client&#x27;s system apps. A retail image keeps <code translate="no" v-pre>bass_retail</code> unless that agreement is in place.</p>
 <p>The catalog host and channel for a given product are assigned with the image. Do not hard-code a public download URL into MDM scripts; push a local catalog or use the channel that shipped with that build.</p>
 <h2 id="feature_catalogyaml"><code translate="no" v-pre>feature_catalog.yaml</code></h2>
 <p>The document is a channel name plus a package list:</p>
@@ -482,11 +513,11 @@ packages:
 <p>Updates compare catalog <code translate="no" v-pre>version_code</code> with the installed package. The same version is not offered again.</p>
 <h2 id="mdm-agents">MDM agents</h2>
 <p><code translate="no" v-pre>category: mdm</code> listings use <code translate="no" v-pre>delivery: zip</code>. The helper grants the extras that agent needs, asks before device-owner enrollment, and switches the device into MDM fleet mode. BootSight stays installed. Only one MDM package can be active. Restricted Launcher Kiosk conflicts while it is HOME or device owner. Tablet, Desktop, Gaming, and Bliss Kiosk Launcher stay available.</p>
-<p>Commercial agents are helper listings. Official retail catalogs do not host those vendor APKs unless redistribution is confirmed. The vendor APK comes from a customer channel or a local drop. DeviceNexus installs Companion, the Bass Bridge, and DeviceView Host. It does not install Google Play Store or Android Device Policy.</p>
+<p>Commercial agents are helper listings. Official retail catalogs publish those helper listings and do not host the vendor APKs unless redistribution is confirmed. The vendor APK comes from a customer channel or a local drop. DeviceNexus installs Companion, the Bass Bridge, and DeviceView Host. It does not install Google Play Store or Android Device Policy.</p>
 <p>Installed MDM listings use <strong>Release device</strong> instead of Uninstall. That action disables the agent, revokes owner and admin, restores Settings and ADB, then removes the package. Current helper listings install a user-space APK and do not ask for a reboot after install or release.</p>
 <p><code translate="no" v-pre>version_code</code> and <code translate="no" v-pre>version_name</code> on an MDM listing are the packaged vendor agent, not the helper zip.</p>
 <h2 id="official-channel-vs-local-overlay">Official channel vs local overlay</h2>
-<p>The image channel is the source of truth for shells, privileged apps, and anything signed with product keys.</p>
+<p>The baked image channel, plus any extra channels assigned with that custom build, is the source of truth for shells, privileged apps, and anything signed with product keys.</p>
 <p>A device may also overlay a <strong>local</strong> <code translate="no" v-pre>feature_catalog.yaml</code>. Local packages merge onto the channel catalog. The first readable file wins, in this order:</p>
 <ol>
 <li>
@@ -573,7 +604,7 @@ adb -s &quot;$DEVICE&quot; shell &quot;chmod 755 /sdcard/bass; chmod 644 /sdcard
 <li>backends or other packages that must land under <code translate="no" v-pre>/system</code>, <code translate="no" v-pre>/system_ext</code>, or <code translate="no" v-pre>/product</code></li>
 <li>packages that need platform, shared, or media signatures</li>
 </ul>
-<p>Those packages ship only on a feature channel for a <strong>custom build</strong>. That path requires a custom build agreement and access to the <strong>custom product keys</strong> issued for that client. Those keys sign the client&#x27;s system apps. They are not published with the catalog, and they are not given out for retail or unmanaged images.</p>
+<p>Those packages ship only on a feature channel for a <strong>custom build</strong>. Pre-baking that channel, or an extra client apps channel, as the image default requires a custom build service agreement and access to the <strong>custom product keys</strong> issued for that client. Those keys sign the client&#x27;s system apps. They are not published with the catalog, and they are not given out for retail or unmanaged images.</p>
 <p>A local YAML cannot grant platform signatures, remount privileges, or a different product channel. If a listing needs those, it belongs on the custom client channel, signed with that client&#x27;s product keys, not in an MDM drop folder.</p>
 <p>Image-default packages stay non-removable. Apps &amp; Features itself cannot be disabled or uninstalled.</p>
 <h2 id="signing-and-hosting">Signing and hosting</h2>
