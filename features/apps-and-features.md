@@ -101,6 +101,29 @@ The same host also serves the signed artifacts named in the YAML. The store does
 
 Official images and custom client images use different channel tokens and different signed package sets. A device loads the channel baked into that image. An image can also bake extra channel tokens; the store merges those catalogs onto the primary channel. Official retail already includes the MDM helper listings. A local catalog can add extra user apps on top of that channel.
 
+### Client and vendor apps channels
+
+When a client or vendor asks Bass to manage their store apps, those packages are published on a dedicated apps channel. Example token: `client001_apps`.
+
+The signed catalog and artifacts live at:
+
+```text
+https://dl.navotpala.tech/client001_apps/feature_catalog.yaml
+https://dl.navotpala.tech/client001_apps/{package_name}/{package_name}_{version_code}.apk
+https://dl.navotpala.tech/client001_apps/{package_name}/{package_name}_{version_code}.zip
+```
+
+A custom client image can bake that channel in either of these ways:
+
+| Image default | What the store loads |
+|---------------|----------------------|
+| Primary channel `client001_apps` | Only the client apps catalog |
+| Primary channel `bass_retail`, extra channel `client001_apps` | Official retail listings, then the client apps catalog merged on top |
+
+A later extra listing with the same `package_name` replaces the primary listing. The channel token is baked into the image at build time. Devices do not switch store channels from Settings.
+
+Pre-baking a primary or extra store channel as the image default requires a **custom build service agreement**. That agreement covers the managed catalog, the signed package set, and the custom product keys used for that client's system apps. A retail image keeps `bass_retail` unless that agreement is in place.
+
 The catalog host and channel for a given product are assigned with the image. Do not hard-code a public download URL into MDM scripts; push a local catalog or use the channel that shipped with that build.
 
 ## `feature_catalog.yaml`
@@ -176,7 +199,7 @@ Installed MDM listings use **Release device** instead of Uninstall. That action 
 
 ## Official channel vs local overlay
 
-The image channel is the source of truth for shells, privileged apps, and anything signed with product keys.
+The baked image channel, plus any extra channels assigned with that custom build, is the source of truth for shells, privileged apps, and anything signed with product keys.
 
 A device may also overlay a **local** `feature_catalog.yaml`. Local packages merge onto the channel catalog. The first readable file wins, in this order:
 
@@ -275,7 +298,7 @@ Not allowed in a local catalog:
 - backends or other packages that must land under `/system`, `/system_ext`, or `/product`
 - packages that need platform, shared, or media signatures
 
-Those packages ship only on a feature channel for a **custom build**. That path requires a custom build agreement and access to the **custom product keys** issued for that client. Those keys sign the client's system apps. They are not published with the catalog, and they are not given out for retail or unmanaged images.
+Those packages ship only on a feature channel for a **custom build**. Pre-baking that channel, or an extra client apps channel, as the image default requires a custom build service agreement and access to the **custom product keys** issued for that client. Those keys sign the client's system apps. They are not published with the catalog, and they are not given out for retail or unmanaged images.
 
 A local YAML cannot grant platform signatures, remount privileges, or a different product channel. If a listing needs those, it belongs on the custom client channel, signed with that client's product keys, not in an MDM drop folder.
 

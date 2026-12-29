@@ -76,6 +76,8 @@ Store settings control automatic updates and show whether a local catalog file i
 
 Local catalog files are an administrator / MDM option. See [Official channel vs local overlay](../features/apps-and-features.md#official-channel-vs-local-overlay) for the drop folders and [Restrictions](../features/apps-and-features.md#restrictions) for the user-app rule.
 
+Retail images load the official Bass catalog. A client or vendor apps channel, such as `client001_apps`, is assigned with a custom image. Pre-baking that channel as the store default requires a custom build service agreement. See [Client and vendor apps channels](../features/apps-and-features.md#client-and-vendor-apps-channels).
+
 ## Related
 
 - [Feature catalog and deployment](../features/apps-and-features.md)
