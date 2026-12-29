@@ -35,7 +35,7 @@ Not every image includes every tool. If a page below describes something you do 
 | [SmartDock](smartdock.md) | The taskbar / desktop dock |
 | [Ethernet](ethernet.md) | Wired network |
 | [BT Ferry](bt-ferry.md) | Use your phone's calls, messages, and contacts over Bluetooth |
-| [Apps & Features](apps-and-features.md) | Browse, install, and update optional apps and shells |
+| [Apps & Features](apps-and-features.md) | Browse, install, update, and release optional apps, shells, and MDM agents |
 | [Internet Security](internet-security.md) | Extra network protection app |
 | [BassView](bassview.md) | License agreement and device integrity |
 | [Monterey Standby](monterey-standby.md) | Standby screen and live wallpaper |

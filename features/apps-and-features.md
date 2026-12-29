@@ -5,7 +5,9 @@ icon: package
 
 # Apps & Features
 
-**Apps & Features** is the Bass catalog store. The image ships the store itself. Optional shells, system tools, and user apps can stay off a minimal build and be added later from the catalog.
+> **Android 17 Lineout and later.** **Apps & Features** is available on **Bass: Lineout** Android **17** (Lineout **24**) builds and future releases. The MDM screenshot on this page was taken on that generation. Earlier tab screenshots may still show the Android 16 store, which did not include the MDM tab.
+
+**Apps & Features** is the Bass catalog store. The image ships the store itself. Optional shells, system tools, MDM agents, and user apps can stay off a minimal build and be added later from the catalog.
 
 This page is the public reference for the store screens, the `feature_catalog.yaml` format, the folders a deployment script or MDM can write, and the install restrictions.
 
@@ -17,7 +19,7 @@ Open **Apps & Features** from the app grid or from **Settings → System**.
 
 ### Home, tabs, and view modes
 
-The home page splits the catalog into **Experience**, **Core**, **Backends**, **Integrated**, and **Apps**. Search filters the current tab. **List**, **Cards**, and **Compact** sit next to search and persist across visits.
+The home page splits the catalog into **Experience**, **Core**, **Backends**, **MDM**, **Integrated**, and **Apps**. Search filters the current tab. **List**, **Cards**, and **Compact** sit next to search and persist across visits.
 
 Experience compact view, after scrolling past the featured banner:
 
@@ -41,9 +43,15 @@ Core compact and list views:
 
 ![Core list](images/apps-and-features/04b-core-list.png)
 
-Backends, Integrated, and Apps:
+Backends, MDM, Integrated, and Apps:
 
 ![Backends](images/apps-and-features/05-backends.png)
+
+MDM list view. Each row shows the agent name, helper summary, and packaged vendor version:
+
+![MDM](images/apps-and-features/05b-mdm.png)
+
+The current helper listings are DeviceNexus `0.1.0`, Headwind MDM `6.43`, Hexnode UEM `24.0.0`, SOTI MobiControl `2026.0.1 Build 1158`, and ScaleFusion `23.0.10-IC`. The store shows that packaged agent version, not the helper zip version.
 
 ![Integrated](images/apps-and-features/06-integrated.png)
 
@@ -129,7 +137,7 @@ A top-level package list is also accepted. Relative `apk_file`, `icon`, and scre
 | `name` | string | required | Store title |
 | `version_code` | integer | `1` | Compared with the installed package |
 | `version_name` | string | `version_code` | Shown in the store |
-| `category` | `app` \| `addon` \| `experience` \| `core` \| `backend` \| `integrated` | `app` | Chooses the home tab. Legacy `addon` appears under Core. |
+| `category` | `app` \| `addon` \| `experience` \| `core` \| `backend` \| `mdm` \| `integrated` | `app` | Chooses the home tab. Legacy `addon` appears under Core. `mdm` stays on the MDM tab. |
 | `delivery` | `apk` \| `zip` \| `apex` | `apk` for apps, `zip` for addons | User apps use `apk`. Privileged or extra-bearing packages use `zip`. |
 | `summary` | string | empty | Card and list subtitle |
 | `description` | string | empty | Details page body |
@@ -150,8 +158,21 @@ A top-level package list is also accepted. Relative `apk_file`, `icon`, and scre
 | `image_default` | boolean | `false` | Hint only. The device decides from the installed package. |
 | `channel` | token | image channel | Informational |
 | `options` | backend install choices | `[]` | Used only by backend listings that need a choice before install |
+| `block_updates` | boolean | `false` | Keep the package off Updates and auto-update. MDM helper listings use this so an enrolled agent is not replaced by a later store check. |
+| `mdm_owner` | component string | empty | Device-owner admin component for an MDM listing |
+| `mdm_helper` | boolean | `false` | Vendor APK comes from a local or customer drop |
 
 Updates compare catalog `version_code` with the installed package. The same version is not offered again.
+
+## MDM agents
+
+`category: mdm` listings use `delivery: zip`. The helper grants the extras that agent needs, asks before device-owner enrollment, and switches the device into MDM fleet mode. BootSight stays installed. Only one MDM package can be active. Restricted Launcher Kiosk conflicts while it is HOME or device owner. Tablet, Desktop, Gaming, and Bliss Kiosk Launcher stay available.
+
+Commercial agents are helper listings. Official retail catalogs do not host those vendor APKs unless redistribution is confirmed. The vendor APK comes from a customer channel or a local drop. DeviceNexus installs the Bass Bridge and DeviceView Host. It does not install Google Play Store or Android Device Policy.
+
+Installed MDM listings use **Release device** instead of Uninstall. That action disables the agent, revokes owner and admin, restores Settings and ADB, then removes the package. Current helper listings install a user-space APK and do not ask for a reboot after install or release.
+
+`version_code` and `version_name` on an MDM listing are the packaged vendor agent, not the helper zip.
 
 ## Official channel vs local overlay
 
@@ -249,6 +270,7 @@ Not allowed in a local catalog:
 
 - experience shells
 - privileged / system apps
+- MDM helper zips and vendor MDM agents
 - `delivery: zip` priv-app bundles
 - backends or other packages that must land under `/system`, `/system_ext`, or `/product`
 - packages that need platform, shared, or media signatures
