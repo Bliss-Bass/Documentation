@@ -168,7 +168,7 @@ Updates compare catalog `version_code` with the installed package. The same vers
 
 `category: mdm` listings use `delivery: zip`. The helper grants the extras that agent needs, asks before device-owner enrollment, and switches the device into MDM fleet mode. BootSight stays installed. Only one MDM package can be active. Restricted Launcher Kiosk conflicts while it is HOME or device owner. Tablet, Desktop, Gaming, and Bliss Kiosk Launcher stay available.
 
-Commercial agents are helper listings. Official retail catalogs do not host those vendor APKs unless redistribution is confirmed. The vendor APK comes from a customer channel or a local drop. DeviceNexus installs the Bass Bridge and DeviceView Host. It does not install Google Play Store or Android Device Policy.
+Commercial agents are helper listings. Official retail catalogs do not host those vendor APKs unless redistribution is confirmed. The vendor APK comes from a customer channel or a local drop. DeviceNexus installs Companion, the Bass Bridge, and DeviceView Host. It does not install Google Play Store or Android Device Policy.
 
 Installed MDM listings use **Release device** instead of Uninstall. That action disables the agent, revokes owner and admin, restores Settings and ADB, then removes the package. Current helper listings install a user-space APK and do not ask for a reboot after install or release.
 
