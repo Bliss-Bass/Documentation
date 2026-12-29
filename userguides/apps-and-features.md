@@ -1,8 +1,8 @@
 # Apps & Features
 
-> **Android 16 Lineout.** Screenshots and steps on these pages were taken on **Bass: Lineout** (Lineage **23.2** / Android **16**). On **Android 14** (Lineage **21.0**) the same tools can look different, sit in a different Settings place, or be missing from that image entirely.
+> **Android 17 Lineout and later.** **Apps & Features** is available on **Bass: Lineout** Android **17** (Lineout **24**) builds and future releases. The MDM screenshot on this page was taken on that generation. Earlier tab screenshots may still show the Android 16 store, which did not include the MDM tab.
 
-**Apps & Features** is the on-device store. Use it to browse optional shells, system tools, and user apps, then install, update, open, or switch them.
+**Apps & Features** is the on-device store. Use it to browse optional shells, system tools, MDM agents, and user apps, then install, update, open, switch, or release them.
 
 ![Experience listings](images/apps-and-features-experience.png)
 
@@ -15,15 +15,20 @@ Wide windows use a side rail for **Apps**, **Updates**, and **Settings**. Narrow
 
 ## Browse
 
-The home page has five tabs:
+The home page has six tabs:
 
 | Tab | What it lists |
 |-----|----------------|
 | **Experience** | Desktop, Gaming, and Kiosk shells |
 | **Core** | System tools and services |
 | **Backends** | App-store backends offered by this image |
+| **MDM** | Device-management agents offered by this image |
 | **Integrated** | Apps that add a Settings tile |
 | **Apps** | Normal user apps |
+
+![MDM tab](images/apps-and-features-mdm.png)
+
+The **MDM** tab lists the agents this catalog drop can install, with the packaged vendor version under each name. Current helper listings include DeviceNexus, Headwind MDM, Hexnode UEM, SOTI MobiControl, and ScaleFusion. Only one MDM can be active at a time. After an agent is installed, its listing uses **Release device** instead of Uninstall. That action disables the agent, revokes device owner and admin, and restores Settings and ADB.
 
 ![Apps tab](images/apps-and-features-apps.png)
 
@@ -48,6 +53,7 @@ Open a listing to see screenshots, the description, and the available actions.
 - **Use** switches to an installed experience. Installing an experience does not switch to it by itself.
 - **Update** appears when the catalog has a newer version.
 - **Disable** is offered for some image packages after you leave the experience that needed them.
+- **Release device** is offered for an installed MDM agent. Use it when that agent locks Settings or ADB, or when you want to remove the agent and enroll a different one.
 
 When more than one experience is installed, the Experience tab also shows an **Active experience** picker. Choose a shell, then **Use selected experience**. The others stay installed.
 
