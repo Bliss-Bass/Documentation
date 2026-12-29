@@ -99,7 +99,7 @@ https://features.examplecorp.com/{channel}/feature_catalog.yaml
 
 The same host also serves the signed artifacts named in the YAML. The store does not resign packages on the device.
 
-Official images and custom client images use different channel tokens and different signed package sets. A device loads the channel baked into that image. A local catalog can add extra user apps on top of that channel.
+Official images and custom client images use different channel tokens and different signed package sets. A device loads the channel baked into that image. An image can also bake extra channel tokens; the store merges those catalogs onto the primary channel. Official retail already includes the MDM helper listings. A local catalog can add extra user apps on top of that channel.
 
 The catalog host and channel for a given product are assigned with the image. Do not hard-code a public download URL into MDM scripts; push a local catalog or use the channel that shipped with that build.
 
@@ -168,7 +168,7 @@ Updates compare catalog `version_code` with the installed package. The same vers
 
 `category: mdm` listings use `delivery: zip`. The helper grants the extras that agent needs, asks before device-owner enrollment, and switches the device into MDM fleet mode. BootSight stays installed. Only one MDM package can be active. Restricted Launcher Kiosk conflicts while it is HOME or device owner. Tablet, Desktop, Gaming, and Bliss Kiosk Launcher stay available.
 
-Commercial agents are helper listings. Official retail catalogs do not host those vendor APKs unless redistribution is confirmed. The vendor APK comes from a customer channel or a local drop. DeviceNexus installs Companion, the Bass Bridge, and DeviceView Host. It does not install Google Play Store or Android Device Policy.
+Commercial agents are helper listings. Official retail catalogs publish those helper listings and do not host the vendor APKs unless redistribution is confirmed. The vendor APK comes from a customer channel or a local drop. DeviceNexus installs Companion, the Bass Bridge, and DeviceView Host. It does not install Google Play Store or Android Device Policy.
 
 Installed MDM listings use **Release device** instead of Uninstall. That action disables the agent, revokes owner and admin, restores Settings and ADB, then removes the package. Current helper listings install a user-space APK and do not ask for a reboot after install or release.
 
